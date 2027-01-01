@@ -1,0 +1,41 @@
+{
+  "exp_id": "exp04b_v2_bloom_nlp_ipw_ppi_plus",
+  "elapsed_sec": 109.33,
+  "calibration_provenance": "SILVER_RUBRIC_AUDITED_CIRCULARITY_DISCLOSED_PENDING_HUMAN_GOLD",
+  "corpus_hw_any_rate": 0.0839,
+  "calibration_hw_any_rate": 0.5,
+  "ipw_weighted_pre_base_rate": 0.0711,
+  "anchor_5fold_cv_auc": 0.8611,
+  "anchor_5fold_cv_f1": 0.7794,
+  "temporal_drift_audit_prior_calibrated": {
+    "calibrated_threshold_from_pre": 0.8809,
+    "pre_auc": 0.8476,
+    "post_auc": 0.869,
+    "pre_f1_calibrated": 0.3448,
+    "post_f1_calibrated": 0.2222,
+    "error_rate_drift_fisher_p": 0.8691
+  },
+  "ipw_ppi_plus_overall": {
+    "theta_naive_plugin": 0.00127,
+    "theta_classical_ipw": -0.02166,
+    "se_classical_ipw": 0.03489,
+    "p_classical_ipw": 0.5346,
+    "lambda_hat_ppi_plus": 0.2094,
+    "theta_ppi_plus_ipw": -0.02288,
+    "se_ppi_plus_ipw": 0.03441,
+    "ppi_plus_ci95_low": -0.09034,
+    "ppi_plus_ci95_high": 0.04457,
+    "p_ppi_plus_ipw": 0.5061,
+    "ci_width_reduction_pct_vs_classical": 1.36
+  },
+  "tag_fe_site_month_clustered": {
+    "post_chatgpt_coef": -0.0003,
+    "se_site_month_cluster": 0.00136,
+    "p_site_month_cluster": 0.8234
+  },
+  "within_user_fe_bloom": {
+    "n_users": 2367,
+    "mean_delta_bloom_prob": 0.00316,
+    "wilcoxon_p": 0.3337
+  }
+}

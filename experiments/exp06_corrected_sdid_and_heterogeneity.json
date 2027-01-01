@@ -1,0 +1,212 @@
+{
+  "exp_id": "exp06_corrected_sdid_and_heterogeneity",
+  "elapsed_sec": 80.87,
+  "sdid_alg4_exact_210_combos": {
+    "mean_complexity_raw": {
+      "tau_sdid": 0.05296,
+      "tau_sdid_lam_ridge01": 0.05274,
+      "se_placebo_alg4": 0.05404,
+      "p_normal_alg4": 0.327,
+      "p_exact_randomization": 0.4171,
+      "n_placebo_combos": 210,
+      "exact_enumeration": true
+    },
+    "got_ans_14d_rate": {
+      "tau_sdid": -0.03267,
+      "tau_sdid_lam_ridge01": -0.03257,
+      "se_placebo_alg4": 0.02694,
+      "p_normal_alg4": 0.2252,
+      "p_exact_randomization": 0.3081,
+      "n_placebo_combos": 210,
+      "exact_enumeration": true
+    },
+    "log_q_total": {
+      "tau_sdid": 0.02433,
+      "tau_sdid_lam_ridge01": 0.02591,
+      "se_placebo_alg4": 0.08399,
+      "p_normal_alg4": 0.772,
+      "p_exact_randomization": 0.7867,
+      "n_placebo_combos": 210,
+      "exact_enumeration": true
+    },
+    "log_novice_q": {
+      "tau_sdid": 0.09551,
+      "tau_sdid_lam_ridge01": 0.09367,
+      "se_placebo_alg4": 0.14572,
+      "p_normal_alg4": 0.5122,
+      "p_exact_randomization": 0.5735,
+      "n_placebo_combos": 210,
+      "exact_enumeration": true
+    },
+    "answerer_gini_14d": {
+      "tau_sdid": -0.00555,
+      "tau_sdid_lam_ridge01": -0.00545,
+      "se_placebo_alg4": 0.0195,
+      "p_normal_alg4": 0.7759,
+      "p_exact_randomization": 0.7109,
+      "n_placebo_combos": 210,
+      "exact_enumeration": true
+    },
+    "max_kcore_14d": {
+      "tau_sdid": 0.04076,
+      "tau_sdid_lam_ridge01": 0.06958,
+      "se_placebo_alg4": 0.16447,
+      "p_normal_alg4": 0.8043,
+      "p_exact_randomization": 0.8104,
+      "n_placebo_combos": 210,
+      "exact_enumeration": true
+    },
+    "novice_ret_90d_rate_cutoff_2023_12": {
+      "tau_sdid": 0.00629,
+      "tau_sdid_lam_ridge01": 0.0071,
+      "se_placebo_alg4": 0.01727,
+      "p_normal_alg4": 0.7158,
+      "p_exact_randomization": 0.8152,
+      "n_placebo_combos": 210,
+      "exact_enumeration": true
+    }
+  },
+  "conley_taber_per_discipline": {
+    "cs": {
+      "mean_complexity_raw": {
+        "estimate": 0.08205,
+        "conley_taber_se": 0.09697,
+        "p_conley_taber_exact": 0.3636,
+        "placebo_min": -0.19822,
+        "placebo_max": 0.12957,
+        "n_more_extreme_of_10": 3
+      },
+      "got_ans_14d_rate": {
+        "estimate": -0.00987,
+        "conley_taber_se": 0.04773,
+        "p_conley_taber_exact": 0.7273,
+        "placebo_min": -0.10136,
+        "placebo_max": 0.05848,
+        "n_more_extreme_of_10": 7
+      },
+      "log_q_total": {
+        "estimate": -0.02229,
+        "conley_taber_se": 0.21574,
+        "p_conley_taber_exact": 0.9091,
+        "placebo_min": -0.33105,
+        "placebo_max": 0.27798,
+        "n_more_extreme_of_10": 9
+      }
+    },
+    "chemistry": {
+      "mean_complexity_raw": {
+        "estimate": -0.00795,
+        "conley_taber_se": 0.09697,
+        "p_conley_taber_exact": 1.0,
+        "placebo_min": -0.19822,
+        "placebo_max": 0.12957,
+        "n_more_extreme_of_10": 10
+      },
+      "got_ans_14d_rate": {
+        "estimate": 0.02086,
+        "conley_taber_se": 0.04773,
+        "p_conley_taber_exact": 0.5455,
+        "placebo_min": -0.10136,
+        "placebo_max": 0.05848,
+        "n_more_extreme_of_10": 5
+      },
+      "log_q_total": {
+        "estimate": 0.02172,
+        "conley_taber_se": 0.21574,
+        "p_conley_taber_exact": 0.9091,
+        "placebo_min": -0.33105,
+        "placebo_max": 0.27798,
+        "n_more_extreme_of_10": 9
+      }
+    },
+    "physics": {
+      "mean_complexity_raw": {
+        "estimate": 0.13939,
+        "conley_taber_se": 0.09697,
+        "p_conley_taber_exact": 0.1818,
+        "placebo_min": -0.19822,
+        "placebo_max": 0.12957,
+        "n_more_extreme_of_10": 1
+      },
+      "got_ans_14d_rate": {
+        "estimate": -0.04456,
+        "conley_taber_se": 0.04773,
+        "p_conley_taber_exact": 0.4545,
+        "placebo_min": -0.10136,
+        "placebo_max": 0.05848,
+        "n_more_extreme_of_10": 4
+      },
+      "log_q_total": {
+        "estimate": 0.32427,
+        "conley_taber_se": 0.21574,
+        "p_conley_taber_exact": 0.1818,
+        "placebo_min": -0.33105,
+        "placebo_max": 0.27798,
+        "n_more_extreme_of_10": 1
+      }
+    },
+    "stats": {
+      "mean_complexity_raw": {
+        "estimate": 0.13244,
+        "conley_taber_se": 0.09697,
+        "p_conley_taber_exact": 0.1818,
+        "placebo_min": -0.19822,
+        "placebo_max": 0.12957,
+        "n_more_extreme_of_10": 1
+      },
+      "got_ans_14d_rate": {
+        "estimate": -0.05415,
+        "conley_taber_se": 0.04773,
+        "p_conley_taber_exact": 0.2727,
+        "placebo_min": -0.10136,
+        "placebo_max": 0.05848,
+        "n_more_extreme_of_10": 2
+      },
+      "log_q_total": {
+        "estimate": 0.28317,
+        "conley_taber_se": 0.21574,
+        "p_conley_taber_exact": 0.1818,
+        "placebo_min": -0.33105,
+        "placebo_max": 0.27798,
+        "n_more_extreme_of_10": 1
+      }
+    }
+  },
+  "strike_free_spring_mar_apr_ddd": {
+    "cs": {
+      "estimate_mar_apr_vs_1_9_12": -0.13379,
+      "se_cluster": 0.0601,
+      "p_cluster": 0.026,
+      "p_conley_taber_exact": 0.4545,
+      "zero_strike_months": true
+    },
+    "chemistry": {
+      "estimate_mar_apr_vs_1_9_12": -0.21845,
+      "se_cluster": 0.0601,
+      "p_cluster": 0.0003,
+      "p_conley_taber_exact": 0.2727,
+      "zero_strike_months": true
+    },
+    "physics": {
+      "estimate_mar_apr_vs_1_9_12": 0.01561,
+      "se_cluster": 0.0601,
+      "p_cluster": 0.7951,
+      "p_conley_taber_exact": 1.0,
+      "zero_strike_months": true
+    },
+    "stats": {
+      "estimate_mar_apr_vs_1_9_12": 0.1612,
+      "se_cluster": 0.0601,
+      "p_cluster": 0.0073,
+      "p_conley_taber_exact": 0.4545,
+      "zero_strike_months": true
+    },
+    "coursework_3": {
+      "estimate_mar_apr_vs_1_9_12": -0.11221,
+      "se_cluster": 0.0888,
+      "p_cluster": 0.2064,
+      "p_conley_taber_exact": null,
+      "zero_strike_months": true
+    }
+  }
+}

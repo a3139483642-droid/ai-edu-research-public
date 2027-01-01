@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.pdf binary
+*.png binary
+*.pptx binary
+*.parquet binary
+data/raw/download_receipt.json -text
+data/splits/ppi_gold_sample_blinded.csv -text

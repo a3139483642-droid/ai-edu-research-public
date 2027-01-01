@@ -1,0 +1,473 @@
+% AAAI / ICWSM Submission Layout (Two-Column Letter, 10pt Times, Author-Year Citations)
+% Drop-in note: When using the official annual AAAI Author Kit for a specific ICWSM cycle,
+% replace the geometry/times/natbib/section-title block below with `\usepackage[submission]{aaai26}`
+% and `\bibliographystyle{aaai26}` (margins and column width are already matched to AAAI specs).
+\documentclass[letterpaper,10pt,twocolumn]{article}
+\pdfinfoomitdate=1
+
+\usepackage[letterpaper,top=0.75in,bottom=1.25in,left=0.75in,right=0.75in,columnsep=0.25in]{geometry}
+\usepackage{times}
+\usepackage{helvet}
+\usepackage{courier}
+\usepackage[round,authoryear]{natbib}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{url}
+\usepackage{placeins}
+\usepackage{enumitem}
+\usepackage[hidelinks,pdfauthor={Anonymous Author(s)},pdftitle={Floor-Filtered Elaboration and Operational Calibration Drift: Multi-Platform Evidence from Public STEM Q\&A Communities (2018-2026)}]{hyperref}
+\emergencystretch=2.2em
+
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}{-10pt plus -2pt minus -2pt}{4pt plus 1pt}{\normalfont\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}{-8pt plus -2pt minus -1pt}{3pt plus 1pt}{\normalfont\normalsize\bfseries}}
+\renewcommand{\paragraph}{\@startsection{paragraph}{4}{\z@}{4pt plus 1pt minus 1pt}{-0.7em}{\normalfont\normalsize\bfseries}}
+\makeatother
+
+\title{\Large\bfseries Floor-Filtered Elaboration and Operational Calibration Drift:\\Multi-Platform Evidence from Public STEM Q\&A Communities (2018--2026)}
+\author{Anonymous Author(s)\\\small Submitted for Double-Blind Peer Review (AAAI ICWSM Format)}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Generative AI has reshaped technical help-seeking, yet large-scale evidence focuses primarily on professional programmers on Stack Overflow. We conduct a multi-platform empirical and operational audit of \emph{public STEM Q\&A communities} across 17 Stack Exchange archives stream-parsed from site inception (2008--2024; $836{,}235$ historical questions, $589{,}201$ panel answers; $284{,}399$ primary STEM posts vs.\ $106{,}228$ year-round indoor non-code controls), validated via an isolated 18-site expansion ($N=1{,}297{,}032$ posts adding \texttt{math}, \texttt{electronics}, \texttt{biology}, and \texttt{astronomy}) and extended across all 17 communities through November~2026 via Stack Exchange API v2.3 ($G=14$ main panel, $1{,}498$ site-months).
+
+Subjecting every candidate signal to small-cluster randomization, Webb-6 wild cluster bootstraps, and pre-AI aging placebos yields four bounded findings. First, during Wave~1 (Dec~2022--Feb~2024), STEM sites showed no differential collapse in volume, 14-day answer rate, 90-day novice retention, or veteran-expert supply; instead, lower-tail word elaboration rose across the 18-site panel ($Q_{25}\ln(1+\text{words})+0.0976$, exact $\binom{18}{8}=43{,}758$ $p_{\text{RI}}=0.022$; equal-site Tag-FE $+0.0905, p_{\text{RI}}=0.0062$; word-length placebos $p_{\text{RI}}\ge 0.247$), persisted on pure-prose posts lacking code or LaTeX ($N=431{,}140$, $Q_{25}+0.1147, p_{\text{RI}}=0.0086$), retained $78.0\%$ of equal-site \texttt{Site}$\times$\texttt{Tag} FE across all $1.30$M posts after six covariates ($p_{\text{RI}}=0.017$), and survived excluding \texttt{stats} ($G=17$ monthly elaboration $p_{\text{RI}}\le 0.044$). Second, pre-AI placebos refute a within-user length ratchet and bound raw answerability decline and $G=18$ Kitagawa turnover ($p_{\text{RI}}=0.011$ placebo), while isolating sign-reversing within-user homework-intent exit ($-1.38$\,pp vs.\ $+0.27$\,pp placebo; primary \texttt{stats}-excluded $G=13$ sym-15m $-1.94$\,pp, $p_{\text{WCB}}=0.009$). Third, frozen pre-Dec~2022 TF-IDF novelty fabricates $+0.00585$ TWFE via control OOV truncation that vanishes under zero-OOV hashing (TWFE $-0.00383$; Tag-FE $-0.00053, p=0.641$). Fourth, operationally, STEM base-rate drops induce $+4.76$\,pp pooled calibration drift without ROC-AUC loss; under strict label maturation embargoes across all 8 STEM sites, zero-retraining per-site Platt ($3.15\%$ macro ECE, 8/8 sites vs.\ quarterly 24m $8.76\%$ and monthly 6m $7.07\%$) and $O(1)$ EWMA ($3.54\%$, 8/8 Brier, 7/8 ECE) beat monthly 6m retraining across macro ECE, Brier, and AUC ($p_{\text{HAC}}<0.0001$) while cutting novice macro ECE ($10.90\% \to 3.81\%$--$3.87\%$; primary 4-STEM \texttt{M5} $11.89\% \to 3.60\%$). Extending all 17 sites through November~2026 documents $-66.3\%$ to $-93.4\%$ platform-wide contraction, null Wave~2a (2024--2025) DiD ($p_{\text{WCB}}=0.751$), late-horizon 2026 STEM decoupling ($-0.4532, p_{\text{WCB}}=0.043$, 2s $p_{\text{RI}}=0.081$; 210-combo Alg-4 SDID $-0.5718, p_{\text{exact}}=0.014$), and persistent 5-site 2025--2026 elaboration ($+0.1115$ winsorized DiD).
+\end{abstract}
+
+\section{Introduction}
+The November~30, 2022 release of ChatGPT reshaped technical help-seeking and coursework workflows. Randomized field evidence shows unfettered GPT access boosts mathematics practice by $+48\%$ but lowers unaided exam scores by $-17\%$~\citep{bastani2025generative}, while quasi-experimental audits of Stack Overflow document an immediate $\sim 25\%$ posting decline and shifts in query participation~\citep{delrio2024llm,gallea2023mundane,helic2025stackoverflow,kim2026navigating}. Yet Stack Overflow primarily serves professional software engineers solving API and syntax bugs. Much less is known about \emph{public STEM Q\&A ecosystems}---spanning university learners, researchers, and technical practitioners in physics, computer science, statistics, chemistry, and mathematics---or about how post-AI behavioral shifts impact deployed platform triage models under realistic label maturation delays.
+
+Observational studies of online Q\&A dumps also face severe methodological hazards: inverse seasonality against outdoor hobby forums, look-ahead survivorship leakage from static reputation snapshots, right-censoring in answer and retention windows, the May--August 2023 Stack Exchange moderator strike, organic continuing-user maturation, OOV staleness in frozen NLP vectorizers, and anti-conservative small-cluster or i.i.d.\ bootstrap inference. Because Stack Exchange lacks verified student enrollment metadata---and \texttt{physics} plus industry-adjacent \texttt{stats} comprise $83.3\%$ of our primary treated posts while explicit homework posts make up $8.39\%$--$8.83\%$---we scope our findings strictly to public STEM Q\&A ecosystems, pairing main estimates with \texttt{stats}-excluded and homework-stratified sensitivity bounds.
+
+\paragraph{Summary of Contributions.}
+(1)~\textbf{Zero-Leakage Multi-Platform Benchmark:} We stream-parse $836{,}235$ full-history questions and $589{,}201$ panel answers across 17 communities (2008--2024) locked by SHA-256 (\texttt{MANIFEST.sha256}), validate power in an isolated 18-site expansion ($N=1{,}297{,}032$ posts), and extend all 17 sites through November~2026 via API v2.3.
+(2)~\textbf{Falsification-Driven Demand and Construct-Validity Audit:} Combining Webb-6 wild cluster bootstraps~\citep{webb2023reworking}, exact Fisher randomization up to $\binom{18}{8}=43{,}758$, equal-site Top-100 Tag-FE, pure-prose stratification ($N=431{,}140$), Kitagawa decomposition~\citep{kitagawa1955components}, and symmetric pre-AI aging placebos, we separate lower-tail prose elaboration and within-user homework-intent exit from pre-existing user maturation and secular cohort lengthening.
+(3)~\textbf{Supply Resilience and NLP OOV-Novelty Trap:} Auditing $589{,}201$ answers, closures, votes, and comments confirms veteran-expert resilience, identifies \texttt{chemistry}'s extreme moderation shift (Conley-Taber rank $0/10$), and exposes how frozen pre-Dec~2022 TF-IDF fabricates semantic novelty via control OOV truncation.
+(4)~\textbf{Deployed Delay-Aware Recalibration and Full 17-Site 2026 Dynamics:} Across $276{,}623$ primary posts and all 8 expanded STEM sites ($n=171{,}263$ test posts), we show that lightweight delay-aware online recalibrators decisively outperform periodic full retraining across small and large communities alike while cutting first-time asker overconfidence by $65\%$--$70\%$, and document late-horizon 2026 STEM decoupling nested inside platform-wide contraction across all 17 sites.
+
+\section{Related Work}
+Studies of generative AI on Stack Overflow established sharp Wave~1 posting drops~\citep{delrio2024llm}, shifts from mundane to complex software queries~\citep{gallea2023mundane}, reliability concerns~\citep{dasilva2024llms}, enduring crowd value~\citep{helic2025stackoverflow}, and consumer--producer reallocation~\citep{kim2026navigating}. In educational AI, controlled experiments highlight cognitive offloading risks~\citep{bastani2025generative} alongside tutoring benchmarks~\citep{macina2023mathdial,maurya2024mrbench}, learner--benchmark mismatch~\citep{neagu2026rethinking}, leakage auditing~\citep{kadir2026auditable}, and AI-detector bias~\citep{liang2023gptdetectors}. Methodologically, we draw on Synthetic Difference-in-Differences (SDID)~\citep{arkhangelsky2021sdid} with strict Algorithm-4 placebo re-estimation, Conley-Taber randomization~\citep{conley2011inference}, exact Phipson-Smyth $p$-values~\citep{phipson2010permutation}, Webb-6 wild cluster bootstraps~\citep{webb2023reworking}, Kitagawa cohort decomposition~\citep{kitagawa1955components}, and Horvitz-Thompson IPW + PPI++~\citep{angelopoulos2023ppi,angelopoulos2024ppipp} for Bloom cognitive-tier diagnostics~\citep{anderson2001taxonomy}.
+
+\section{Data Design and Methodology}
+\label{sec:method}
+
+\begin{table}[t]
+\centering
+\caption{Dataset Audit Across 17 Frozen Stack Exchange Communities (Full-History Scan 2008--2024-03-31; Main Panel 2018-01--2024-02; \texttt{MANIFEST.sha256} 23/23 Locked).}
+\label{tab:data_audit}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llrrrr}
+\toprule
+\textbf{Group} & \textbf{Site} & \textbf{Full-Hist Q} & \textbf{Panel Q} & \textbf{Within-U} & \textbf{Inception} \\
+\midrule
+\multirow{4}{*}{Treated STEM}
+ & \texttt{physics}   & 234,152 & 127,226 & 1,234 & 2010-08 \\
+ & \texttt{stats}     & 213,761 & 109,698 &   939 & 2009-02 \\
+ & \texttt{cs}        &  48,390 &  25,547 &   127 & 2008-11 \\
+ & \texttt{chemistry} &  44,825 &  21,928 &    67 & 2012-02 \\
+\cmidrule(lr){2-6}
+ & \emph{Subtotal (4)} & \emph{541,128} & \emph{284,399} & \emph{2,367} & -- \\
+\midrule
+Control Pool & 10 indoor sites$^\dagger$ & 246,342 & 106,228 & 632 & 2010--2015 \\
+\midrule
+\multirow{3}{*}{Companion}
+ & \texttt{academia}      & 43,792 & 22,629 & 144 & 2011-10 \\
+ & \texttt{matheducators} &  3,765 &  1,823 &  20 & 2014-03 \\
+ & \texttt{cseducators}   &  1,208 &    750 &   4 & 2017-05 \\
+\midrule
+\textbf{Total} & \textbf{17 sites} & \textbf{836,235} & \textbf{415,829} & \textbf{3,167} & \textbf{2008--2024} \\
+\bottomrule
+\multicolumn{6}{l}{\footnotesize $^\dagger$Controls: \texttt{scifi} (30,298), \texttt{rpg} (24,566), \texttt{music} (14,353), \texttt{cooking} (9,149), \texttt{movies} (8,577),}\\
+\multicolumn{6}{l}{\footnotesize \texttt{boardgames} (5,124), \texttt{chess} (5,067), \texttt{pets} (3,918), \texttt{fitness} (2,986), \texttt{woodworking} (2,190).}
+\end{tabular}%
+}
+\end{table}
+
+\paragraph{Three-Layer Corpus and Four Anti-Leakage Contracts.}
+Our primary \texttt{MANIFEST.sha256}-locked corpus (23 frozen files; Table~\ref{tab:data_audit}) spans 17 Archive.org Stack Exchange dumps (2008--2024-03-31): (i)~4 primary STEM sites (\texttt{physics}, \texttt{stats}, \texttt{cs}, \texttt{chemistry}; $284{,}399$ panel Q), (ii)~10 year-round indoor non-code controls ($106{,}228$ panel Q) chosen to avoid inverse summer seasonality of outdoor hobby forums, and (iii)~3 unpooled companion educator sites ($25{,}202$ Q). To break the $N_1=4$ randomization ceiling without mutating frozen files, we stream-parse 4 additional STEM sites into an isolated directory---\texttt{math} ($777{,}050$ panel Q), \texttt{electronics} ($108{,}957$), \texttt{biology} ($11{,}139$), and \texttt{astronomy} ($9{,}259$; verified to $8.99\times 10^{-7}$ parser parity against frozen \texttt{cs})---forming an expanded $G=18$ panel ($N=1{,}297{,}032$ posts). We enforce four zero-leakage contracts: (1)~true first-ever post timestamps from site inception ($836{,}235$ historical Q; never static 2024 reputation snapshots); (2)~dual right-censoring cutoffs (\texttt{2024-02-29} for volume/14d answerability; \texttt{2023-12-31} for 90d retention); (3)~strict fixed 14-day windows on all answers, closures, votes, and bipartite graphs; and (4)~explicit May--August~2023 moderator strike controls.
+
+\paragraph{Outcome Index and Small-Cluster Inference.}
+Using a unified tokenizer (\texttt{WORD\_RE = \textbackslash b\textbackslash w+\textbackslash b}), we define structural complexity:
+\begin{equation}
+\text{Complexity}(q) = \ln(1 + W_q) + 0.5\ln(1 + L_q) + 0.5\ln(1 + C_q),
+\label{eq:complexity}
+\end{equation}
+where $W_q$, $L_q$, and $C_q$ count words, LaTeX expressions, and HTML code blocks (plus binary $\texttt{struct\_index}(q) = \ln(1+W_q) + 0.5\mathbf{1}[L_q>0] + 0.5\mathbf{1}[C_q>0]$). Our full-rank cross-site TWFE specification estimates:
+\begin{equation}
+\begin{split}
+Y_{it} &= \beta(\text{Treated}_i \times \text{Post}_t) + \gamma(\text{Treated}_i \times \text{Strike}_t) \\
+       &\quad + \alpha_{i,m(t)} + \delta_t + \varepsilon_{it},
+\end{split}
+\label{eq:twfe}
+\end{equation}
+dropping the reference site from $\alpha_{i,m(t)}$ for verified full column rank. Because $G\in\{14,18\}$ is small, we prioritize conservative $t_{G-1}$ cluster inference, null-imposed Webb-6 wild cluster bootstrap-$t$ ($B=4{,}999$, $p_{\text{WCB}}$), exact exhaustive $\binom{G}{N_1}$ Fisher randomization ($p_{\text{RI}}$), and strictly valid Algorithm-4 SDID re-estimating \emph{both} $(\omega,\lambda)$ on pseudo-controls (preventing in-sample $\lambda$ leakage), paired with pre-AI \texttt{2020-12}/\texttt{2021-12} placebos, pre-period deseasonalized Event-Studies, and symmetric 15-month pre-AI user-aging placebos.
+
+\section{Wave 1 Demand, Expanded \texorpdfstring{$G=18$}{G=18} Power, and Falsification}
+\label{sec:demand}
+
+\begin{table*}[t]
+\centering
+\caption{Primary Frozen $G=14$ Wave~1 Results (2018-01--2024-02; 4 STEM vs.\ 10 Indoor Controls; $N=1{,}036$ site-months). Only small-cluster Webb-6 or exact Fisher RI tests passing $\alpha=0.05$ are bolded.}
+\label{tab:main_wave1}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrr}
+\toprule
+\textbf{Outcome / Specification} & \textbf{TWFE Est.} & \textbf{$p_{\text{cl}}$/$p_{\text{RI}}$/$p_{\text{WCB}}$} & \textbf{No-Strike} & \textbf{Alg-4 SDID} & \textbf{$p_{\text{exact}}$} & \textbf{Placebo 2020-12} & \textbf{Placebo 2021-12} \\
+\midrule
+Structural Complexity & $+0.0865$ & $0.062$/$0.098$/$0.104$ & $+0.0865$ & $+0.0530$ & $0.417$ & $+0.0211$ ($0.385$) & $+0.0321$ ($0.151$) \\
+Mean $\ln(1+\text{words})$ & $+0.0821$ & $0.011$/$0.079$/\textbf{0.031} & $+0.0821$ & $+0.0608$ & $0.351$ & $-0.0063$ ($0.833$) & $+0.0149$ ($0.565$) \\
+$Q_{25}$ $\ln(1+\text{words})$ (Floor) & $+0.0957$ & $0.010$/$0.077$/\textbf{0.030} & $+0.0957$ & $+0.0871$ & $0.194$ & $-0.0148$ ($0.673$) & $+0.0084$ ($0.730$) \\
+Log Monthly Questions & $+0.1517$ & $0.181$/$0.202$/$0.206$ & $+0.1517$ & $+0.0243$ & $0.787$ & $+0.2421$ ($0.017$) & $+0.1510$ ($0.176$) \\
+14-Day Answer Rate    & $-0.0219$ & $0.344$/$0.384$/$0.334$ & $-0.0219$ & $-0.0327$ & $0.308$ & -- & -- \\
+Novice 90-Day Ret.\ ($\le$23-12) & $-0.0035$ & $0.783$/$0.795$/$0.778$ & -- & $+0.0063$ & $0.815$ & -- & -- \\
+Answerer Gini (14d)   & $+0.0135$ & $0.551$/$0.586$/$0.531$ & $+0.0135$ & $-0.0056$ & $0.711$ & $+0.0299$ ($0.117$) & $+0.0161$ ($0.502$) \\
+Max $k$-Core (14d)    & $+0.0756$ & $0.605$/--/-- & $+0.0756$ & $+0.0408$ & $0.810$ & -- & -- \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Nested STEM Expansion Ladder Against the Same 10 Locked Indoor Controls (Isolated Expansion; \texttt{MANIFEST.sha256} 23/23 Untouched). $\ln W \equiv \ln(1+W_q)$; exact Fisher RI exhausts $\binom{G}{N_1}$ ($1{,}001$--$43{,}758$); Webb-6 WCB uses $B=4{,}999$; Alg-4 SDID ($p_{\text{A4}}$) re-estimates $(\omega,\lambda)$ on pseudo-controls alongside unbolded asymptotic Alg-3 Jackknife ($p_{\text{JK}}$). Bold $p$-values pass $\alpha=0.05$ under valid small-cluster inference.}
+\label{tab:expanded_panel}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrrr}
+\toprule
+\textbf{Tier ($G, N_1$, Posts)} & \textbf{Comp.\ $\hat{\beta}$ ($p_{\text{WCB}}$/$p_{\text{RI}}$)} & \textbf{Mean $\ln W$ ($p_{\text{WCB}}$/$p_{\text{RI}}$)} & \textbf{$Q_{25}\ln W$ ($p_{\text{WCB}}$/$p_{\text{RI}}$)} & \textbf{$Q_{25}$ SDID $\hat{\tau}$ ($p_{\text{A4}}$/$p_{\text{JK}}$)} & \textbf{Eq.\ Tag-FE $\ln W$ ($p_{\text{WCB}}$/$p_{\text{RI}}$)} & \textbf{Kitagawa $\Delta\Delta_{\text{NC}}^\dagger$ ($p_{\text{RI}}$)} & \textbf{Vol.\ $p_{\text{RI}}$} & \textbf{Ans14d $p_{\text{RI}}$} \\
+\midrule
+Base ($14, 4$, 391k) & $+0.0865$ ($0.104$/$0.098$) & $+0.0821$ (\textbf{0.031}/$0.079$) & $+0.0957$ (\textbf{0.030}/$0.077$) & $+0.0871$ ($0.194$/$<0.001$) & $+0.0823$ (\textbf{0.011}/\textbf{0.027}) & $+0.1020$ ($0.025$) & $0.202$ & $0.384$ \\
+$+$\texttt{math} ($15, 5$, 1.17M) & $+0.1301$ (\textbf{0.038}/\textbf{0.025}) & $+0.1069$ (\textbf{0.009}/\textbf{0.024}) & $+0.1201$ (\textbf{0.008}/\textbf{0.025}) & $+0.1152$ (\textbf{0.036}/$0.001$) & $+0.1086$ (\textbf{0.004}/\textbf{0.007}) & $+0.1265$ ($0.003$) & $0.185$ & $0.170$ \\
+$+$Bio/Ast/EE ($17, 7$, 520k) & $+0.0778$ (\textbf{0.043}/$0.060$) & $+0.0699$ (\textbf{0.030}/$0.052$) & $+0.0804$ (\textbf{0.030}/$0.055$) & $+0.0754$ ($0.207$/$<0.001$) & $+0.0726$ (\textbf{0.009}/\textbf{0.015}) & $+0.0900$ ($0.008$) & $0.120$ & $0.282$ \\
+\textbf{Full STEM ($18, 8$, 1.30M)} & $+0.1062$ (\textbf{0.021}/\textbf{0.023}) & $+0.0869$ (\textbf{0.011}/\textbf{0.020}) & $+0.0976$ (\textbf{0.014}/\textbf{0.022}) & $+0.0944$ ($0.109$/$<0.001$) & $+0.0905$ (\textbf{0.003}/\textbf{0.006}) & $+0.1068$ ($0.003$) & $0.115$ & $0.154$ \\
+No-\texttt{stats} ($17, 7$, 1.19M) & $+0.1024$ (\textbf{0.043}/\textbf{0.040}) & $+0.0842$ (\textbf{0.023}/\textbf{0.038}) & $+0.0941$ (\textbf{0.025}/\textbf{0.041}) & $+0.0901$ ($0.091$/$0.002$) & $+0.0899$ (\textbf{0.007}/\textbf{0.012}) & $+0.1032$ ($0.006$) & $0.184$ & $0.230$ \\
+\bottomrule
+\multicolumn{9}{l}{\footnotesize Novice 90d retention is null across all tiers ($p_{\text{RI}}=0.754$--$0.862$). $^\dagger$Full-window Kitagawa unbolded because symmetric-15m pre-AI Kitagawa placebos fail at $p_{\text{RI}}=0.008$--$0.028$ in expanded tiers. Equal-site Top-100 Tag-FE pre-AI placebos (\texttt{2020-12}/\texttt{2021-12}) are cleanly null across all 5 tiers ($p_{\text{WCB}}=0.164$--$0.981, p_{\text{RI}}=0.200$--$0.975$); $G=18$ monthly word-length placebos are null ($p_{\text{RI}}=0.349$--$0.769$).}
+\end{tabular}%
+}
+\end{table*}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.90\textwidth]{figures/fig11_v4_expanded_panel_power.pdf}
+    \caption{Expanded-panel small-cluster validation ($N=1{,}297{,}032$ posts across 8 STEM vs.\ 10 locked indoor controls). (a)~Exact two-sided Fisher RI and Webb-6 WCB $p$-values across the nested ladder ($G=14 \to 18$ and No-\texttt{stats} $G=17$); (b)~raw Post$-$Pre $Q_{25}\ln(1+W_q)$ shifts are positive across all eight STEM communities vs.\ the 10-control IQR ($[-0.008,+0.080]$).}
+    \label{fig:v4_expanded_power}
+\end{figure*}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.90\textwidth]{figures/fig8_v3_mechanism_quantiles_and_mediation.pdf}
+    \caption{Mechanism deep-dive ($N=390{,}627$ primary panel): (a)~14-site Quantile DiD ($Q_{10}$--$Q_{90}$) peaking at $Q_{25}$ ($+0.0957$); (b)~Kitagawa cohort decomposition (bounded by $G=18$ pre-AI aging placebos); (c)~User+YM FE mediation ($N=63{,}144$, reframed conservatively per pre-AI $-5.30$\,pp placebo).}
+    \label{fig:v3_mechanism}
+\end{figure*}
+
+\paragraph{Unanimous Wave~1 Nulls on Volume, Answerability, Retention, and Networks.}
+Despite raw STEM posting declines of $-34.9\%$ to $-39.5\%$ after November~2022, the 10 indoor control sites underwent a comparable secular decline (Table~\ref{tab:main_wave1}, Appendix Figure~\ref{fig:volume_ts}). Across TWFE, exact Fisher RI, Webb-6 WCB, and corrected Alg-4 SDID, Wave~1 aggregate volume ($G=14$: $+0.1517, p_{\text{RI}}=0.202$; $G=18$: $+0.1530, p_{\text{RI}}=0.115$), 14-day answer rate ($G=14$: $-2.19$\,pp, $p_{\text{RI}}=0.384$; $G=18$: $-2.96$\,pp, $p_{\text{RI}}=0.154$), 90-day novice retention ($-0.35$\,pp, $p_{\text{RI}}=0.795$; $G=18$: $+0.23$\,pp, $p_{\text{RI}}=0.814$), answerer Gini ($+0.0135, p_{\text{RI}}=0.586$), and max $k$-core ($+0.0756, p_{\text{cl}}=0.605$) are all consistent nulls.
+
+\paragraph{Floor-Filtered Word Elaboration and Breaking the $N_1=4$ Ceiling.}
+At $G=14$, aggregate structural complexity is borderline ($+0.0865, p_{\text{RI}}=0.098, p_{\text{WCB}}=0.104$), whereas lower-tail word elaboration peaks at $Q_{25}$ ($+0.0957, p_{\text{WCB}}=0.030$, 2s $p_{\text{RI}}=0.077$, tapering to $Q_{90}=+0.0532, p_{\text{WCB}}=0.096$; Figure~\ref{fig:v3_mechanism}a) and post-weighted 14-site Top-100 Tag-FE rises $+0.0852$ ($p_{\text{WCB}}=0.021$, null placebos $p_{\text{WCB}}\ge 0.586$; Appendix Figure~\ref{fig:event_studies}). Expanding to $G=18$ ($N=1{,}297{,}032$, Table~\ref{tab:expanded_panel}, Figure~\ref{fig:v4_expanded_power}) breaks the $N_1=4$ power ceiling: all four equal-site monthly elaboration outcomes clear \emph{both} Webb-6 WCB and exact $\binom{18}{8}=43{,}758$ two-sided RI---mean $\ln W$ $+0.0869$ ($p_{\text{WCB}}=0.011, p_{\text{RI}}=0.020$; flat $G=18$ event-study pre-trends HC3 $p=0.857$, clustered Q4 $p=0.828$), $Q_{25}\ln W$ $+0.0976$ ($p_{\text{WCB}}=0.014, p_{\text{RI}}=0.022$; $+$\texttt{math} $G=15$ 252-combo Alg-4 SDID $+0.1152, p_{\text{A4}}=0.036$), $Q_{25}$ \texttt{struct\_index} $+0.1030$ ($p_{\text{RI}}=0.025$), and structural complexity $+0.1062$ ($p_{\text{RI}}=0.023$; Q4 pre-trend $p=0.958$)---with clean word-length pre-AI placebos ($p_{\text{RI}}=0.349$--$0.769$) and positive estimates across every LOTO/LODO subset, even excluding \texttt{stats} ($G=17$: all four monthly elaboration outcomes $p_{\text{WCB}}\le 0.043, p_{\text{RI}}\le 0.044$). Because \texttt{math} contributes $65.3\%$ of treated posts (inflating post-weighted Tag-FE \texttt{2021-12} placebos to $+0.084$), normalizing sites to \emph{equal site weights} in Top-100 Tag-FE resolves the distortion completely: $\ln(1+W_q)$ passes both Webb-6 and exact RI across all five tiers ($G=18$: $+0.0905, p_{\text{WCB}}=0.0030, p_{\text{RI}}=0.0062$; non-\texttt{math} $p_{\text{RI}}=0.015$; No-\texttt{stats} $p_{\text{RI}}=0.012$) with cleanly null pre-AI placebos ($p_{\text{RI}}=0.200$--$0.975$). Holding $N_0=10$ locked controls fixed leaves only $\binom{10}{8}=45$ Alg-4 draws at $G=18$ ($p_{\text{A4}}=0.065$--$0.261$).
+
+\paragraph{Construct Validity: Pure-Prose Elaboration Rules Out Code/LaTeX Bloat.}
+Across all $G=18$ sites ($1.30$M posts), equal-site monthly TWFE yields exact nulls on \texttt{has\_code} ($+0.39$\,pp, $p_{\text{RI}}=0.586$) and \texttt{has\_latex} ($-0.04$\,pp, $p_{\text{RI}}=0.981$). Restricting strictly to \emph{pure-prose posts lacking both code and LaTeX} ($N=431{,}140$) yields an even sharper floor-filtered gradient: $Q_{25}\ln W$ rises $+0.1147$ ($p_{\text{WCB}}=0.0048, p_{\text{RI}}=0.0086$; placebos $p_{\text{RI}}\ge 0.398$; No-\texttt{stats} $p_{\text{RI}}=0.0178$), exceeding $Q_{50}$ ($+0.1044$), mean ($+0.0977, p_{\text{RI}}=0.0080$), and $Q_{90}$ ($+0.0708, p_{\text{RI}}=0.0445$); code-free posts ($N=1{,}233{,}556$) give mean $+0.1016$ ($p_{\text{RI}}=0.0064$). Inside equal-site ($1/N_s$-weighted) \texttt{Site}$\times$\texttt{Top-100 Tag} FE ($1{,}818$ cells across all $1.30$M posts), $78.0\%$ of the $+0.0983$ shift persists ($+0.0766, p_{\text{WCB}}=0.0034, p_{\text{RI}}=0.0169$; placebos $p_{\text{RI}}\ge 0.733$) after controlling for \texttt{has\_code}, \texttt{has\_latex}, pre-AI trending \texttt{n\_tags} (\texttt{2021-12} placebo $p_{\text{RI}}=0.0055$), \texttt{has\_attempt}, \texttt{has\_hw\_tag}, and \texttt{has\_hw\_cue}.
+
+\paragraph{Three Transparent Falsification Catches and Homework-Intent Exit.}
+Pre-AI symmetric 15-month placebos (\texttt{2020-06..2021-08} vs.\ \texttt{2021-09..2022-11}) prevent three false attributions (Appendix~\ref{app:mechanism}): (1)~continuing STEM askers organically lengthened posts pre-AI ($+0.0857$ vs.\ $+0.0006$ post-AI; stacked DDD $-0.0852, p=0.017$), refuting a within-user length ratchet; (2)~exact User+YM FE already shows $-5.30$\,pp pre-AI continuing-user answerability drift vs.\ $-6.36$\,pp post-AI (excess $-1.06$\,pp, $p=0.577$), so the $89.0\%$ unexplained residual after 44 syntax, reception, supply ($11.1\%$ mediated), and 30-dim SVD controls (Figure~\ref{fig:v3_mechanism}c) is interpreted conservatively rather than as pure AI difficulty; and (3)~at $G=18$, symmetric-15m pre-AI Kitagawa turnover fails ($+0.0549$ vs.\ $+0.0124$, $p_{\text{RI}}=0.0112$, 6/8 STEM sites negative in DDD), bounding full-window Kitagawa as cumulative secular cohort drift. By contrast, within-user \emph{homework-intent exit} flips sign cleanly ($+0.27$\,pp pre-AI placebo $\to -1.38$\,pp post-AI sym-15m, stacked DDD $p_{\text{u}}=0.070$; primary \texttt{stats}-excluded $G=13$ sym-15m $-1.94$\,pp, $p_{\text{WCB}}=0.0094$ vs.\ $+0.28$\,pp placebo; 7 homework-tagged STEM sites full-window $-1.52$\,pp, $p_{\text{WCB}}=0.0476$, whereas pooling tag-deprecated \texttt{math} dilutes exit to $-0.52$\,pp). Cross-discipline heterogeneity (Appendix Table~\ref{tab:heterogeneity}, Figures~\ref{fig:semester_pulse} and~\ref{fig:heterogeneity}) shows \texttt{physics} ($+0.139$), \texttt{stats} ($+0.132$), and \texttt{cs} ($+0.082$) leading complexity while \texttt{chemistry} ($-0.008$) and \texttt{cs} show the steepest strike-free Spring DDD drops ($-0.219$ / $-0.134$, though Conley-Taber and pooled coursework-3 DDD are null).
+
+\section{Supply Resilience, Governance, and OOV-Novelty Audit}
+\label{sec:supply}
+
+\begin{table*}[t]
+\centering
+\caption{Two-Sided Supply, Governance Decomposition, and Zero-OOV Semantic Novelty Audit Across 14 Main Sites (from $589{,}201$ Panel Answers Parsed Across 17 Archives; 2018-01--2024-02 [$N=1{,}036$]; Core Expert Retention $\le$2023-12 [$N=1{,}008$]; Novelty 2019-07--2024-02 [$N=784$]).}
+\label{tab:v2_supply_gov}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrrrr}
+\toprule
+\textbf{Dimension} & \textbf{Outcome} & \textbf{TWFE $\hat{\beta}$} & \textbf{$p_{\text{cl}}$} & \textbf{$p_{\text{boot}}$} & \textbf{Alg-4 SDID $\hat{\tau}$} & \textbf{$p_{\text{exact}}$} & \textbf{Pre-Trend $p$} & \textbf{Interpretation} \\
+\midrule
+\multirow{4}{*}{Governance}
+ & Overall 14d Closure Rate & $-0.0009$ & $0.973$ & $0.969$ & $+0.0190$ & $0.280$ & $0.039$ & Pooled null \\
+ & Duplicate Closure (\texttt{101}) & $-0.0037$ & $0.661$ & $0.620$ & $+0.0016$ & $0.896$ & $0.206$ & Pooled null \\
+ & Off-Topic / HW Closure (\texttt{102}) & $-0.0052$ & $0.732$ & $0.691$ & $-0.0009$ & $0.934$ & $0.366$ & \texttt{chem} $-4.45$\,pp ($0/10$) \\
+ & Question Downvote Share & $+0.0232$ & $0.431$ & $0.351$ & $+0.0256$ & $0.308$ & $0.947$ & \texttt{chem} $+9.21$\,pp ($0/10$) \\
+\midrule
+\multirow{5}{*}{Supply Side}
+ & Log(1 + First-Ans Latency hr) & $-0.0446$ & $0.636$ & $0.581$ & $+0.0397$ & $0.796$ & $0.964$ & Resilient speed \\
+ & Answer Downvote Share (14d) & $-0.0002$ & $0.964$ & $0.957$ & $+0.0048$ & $0.408$ & $0.711$ & No AI-slop surge \\
+ & Answer Bullet/List Rate & $+0.0217$ & $0.267$ & $0.202$ & $+0.0194$ & $0.574$ & $0.810$ & Within-Expert $+0.85$\,pp \\
+ & Core Expert Answer Share & $-0.0274$ & $0.496$ & $0.427$ & $-0.0449$ & $0.479$ & $0.066$ & Stable expert share \\
+ & Core Expert 90d Retention & $+0.0099$ & $0.674$ & $0.632$ & $+0.0206$ & $0.555$ & $0.530$ & Zero expert exodus \\
+\midrule
+\multirow{2}{*}{Novelty Audit}
+ & Frozen Pre-Dec~2022 TF-IDF NN5 & $+0.00585$ & $0.007$ & $0.001$ & $+0.00523$ & $0.137$ & $0.832$ & \emph{OOV artifact (retracted)} \\
+ & Zero-OOV Hashing NN5 & $-0.00383$ & $0.233$ & $0.136$ & $-0.00757$ & $0.062$ & $0.827$ & Tag-FE $-0.0005$ ($p=0.64$) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.90\textwidth]{figures/fig6_v2_supply_governance_and_oov_audit.pdf}
+    \caption{Supply-side and semantic-novelty audit across 14 main sites (from $589{,}201$ panel answers parsed across 17 archives). (a)~Frozen pre-Dec~2022 TF-IDF depresses dynamic hobby control distances via OOV truncation, fabricating a positive STEM novelty DiD that vanishes under zero-OOV \texttt{HashingVectorizer}; (b)~Wave~1 governance and supply-side forest plot confirming resilient veteran retention and answer quality.}
+    \label{fig:v2_supply_oov}
+\end{figure*}
+
+Auditing all $589{,}201$ panel answers parsed across 17 archives, along with closures, votes, and comments across the 14 main sites (Table~\ref{tab:v2_supply_gov}, Figure~\ref{fig:v2_supply_oov}), rules out a Wave~1 supply-side exodus: Core Veteran Expert (top $10\%$ pre-AI answerers, zero reputation leakage) 90-day retention ($+0.99$\,pp, $p_{\text{cl}}=0.674$, Alg-4 SDID $+2.06$\,pp, $p_{\text{exact}}=0.555$), first-answer latency ($p_{\text{cl}}=0.636$), and 14-day answer downvotes ($-0.02$\,pp, $p_{\text{cl}}=0.964$) remain flat, while explicit AI comment mentions reached statistical significance only during the May--Aug~2023 strike ($+0.21$\,pp, $p_{\text{cl}}=0.032$) before returning to zero. Pooled 14-day closures are null across duplicate/off-topic/unclear/too-broad reasons, whereas exact Conley-Taber randomization ranks \texttt{chemistry} most extreme ($0/10, p_{\text{CT}}=0.091$) on both off-topic closures ($-4.45$\,pp) and question downvotes ($+9.21$\,pp), explaining its distinct moderation profile.
+
+\paragraph{Methodological Catch: Frozen-TF-IDF OOV Staleness.}
+Computing rolling 18-month Archive Nearest-Neighbor (\texttt{NN5}) cosine distance on fixed-size site banks with TF-IDF frozen before Dec~2022 produces an apparent $+0.00585$ novelty DiD ($p_{\text{cl}}=0.007, p_{\text{boot}}=0.001$). Per-site diagnostics (Figure~\ref{fig:v2_supply_oov}a) reveal that STEM barely moved ($+0.00030$) while pop-culture controls dropped $-0.00582$ as post-2022 proper nouns fell OOV. Switching to zero-OOV \texttt{HashingVectorizer} ($2^{16}$ features) flips TWFE to $-0.00383$ ($p_{\text{cl}}=0.233$) and 14-site Top-100 Tag-FE (controlling for length) to $-0.00053$ ($p=0.641$). Likewise, our auxiliary silver-rubric Horvitz-Thompson IPW + PPI++ Bloom cognitive-tier check ($\hat{\lambda}_{\text{PPI}}=0.2094$, 5-fold CV AUC $0.861$, 480-post blinded Pre/Post AUC $0.848/0.869$) is null ($\hat{\theta}_{\text{PPI++}}=-0.0229, p=0.506$; Tag-FE $p=0.823$).
+
+\section{Operational Calibration Drift and Delay-Aware Recalibration}
+\label{sec:calibration}
+
+\begin{table*}[t]
+\centering
+\caption{Strictly 14-Day-Embargoed Online Adaptive Recalibration on Post-ChatGPT Primary 4-STEM Answerability (Frozen Pre-AI Zero-OOV Hash-Novelty \texttt{HistGBDT}, $n=44{,}230$). Updates use exclusively matured labels ($\text{creation\_ts}\le\text{month\_start}-14\text{d}$).}
+\label{tab:online_recal}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrrrr}
+\toprule
+\textbf{Protocol} & \textbf{Update Cost} & \textbf{15m ECE} & \textbf{15m Brier} & \textbf{15m AUC} & \textbf{12m ECE$^\dagger$} & \textbf{1st-Time ECE} & \textbf{Veteran ECE} & \textbf{Post-Strike ECE} \\
+\midrule
+\texttt{M0}: Static Pre-AI (No Update) & $0$\,ms & $10.64\%$ & $0.2442$ & $0.6262$ & $12.13\%$ & $11.89\%$ & $9.33\%$ & $12.14\%$ \\
+\texttt{M6}: Quarterly Full 24m Retrain & $1{,}916$\,ms & $8.92\%$ & $0.2398$ & $0.6322$ & $10.10\%$ & $10.14\%$ & $7.56\%$ & $9.81\%$ \\
+\texttt{M7}: Monthly Full 6m Retrain & $2{,}052$\,ms & $2.88\%$ & $0.2329$ & $0.6310$ & -- & -- & -- & -- \\
+\midrule
+\texttt{M2}: Online Global Prior Shift (60d) & 1 param/mo & $2.08\%$ & $0.2328$ & $0.6301$ & $2.24\%$ & -- & -- & -- \\
+\texttt{M3}: Online Global Platt (60d) & $78$\,ms & $1.59\%$ & $0.2328$ & $0.6293$ & \textbf{1.70\%} & -- & -- & -- \\
+\texttt{M4}: Online Per-Site Platt (90d) & $260$\,ms & $2.27\%$ & $0.2315$ & $0.6364$ & $2.54\%$ & $3.63\%$ & \textbf{2.07\%} & $1.99\%$ \\
+\texttt{M5}: Online Per-Site EWMA (30d) & $148$\,ms & $2.27\%$ & $0.2317$ & $0.6361$ & $2.64\%$ & \textbf{3.60\%} & $2.79\%$ & \textbf{1.87\%} \\
+\texttt{M8}: Hybrid Qtr-24m + EWMA & $2{,}058$\,ms & \textbf{1.43\%} & \textbf{0.2309} & \textbf{0.6378} & -- & -- & -- & -- \\
+\bottomrule
+\multicolumn{9}{l}{\footnotesize $^\dagger$12m covers \texttt{2023-03..2024-02} ($n=35{,}328$). 15m Newey-West HAC ($t_{14}$, lag=2) \& block bootstrap ($L=3$): \texttt{M3}/\texttt{M4}/\texttt{M5}/\texttt{M8} vs.\ \texttt{M0} ECE $p_{\text{HAC}}=0.0009$--$0.0029$ ($p_{\text{MBB}}\le 0.043$, 13--14/15 mos); \texttt{M3}/\texttt{M4}/\texttt{M5} vs.\ \texttt{M6} ECE $p_{\text{HAC}}=0.0055$--$0.0087$ (13/15 mos); vs.\ \texttt{M7} monthly Brier \texttt{M4}/\texttt{M5} $p_{\text{HAC}}=0.0062$--$0.0212$, \texttt{M8} $p_{\text{HAC}}=0.00019$ (monthly ECE vs.\ \texttt{M7} $p_{\text{HAC}}=0.052$--$0.811$; \texttt{M3} vs.\ \texttt{M2} $p_{\text{HAC}}=0.992$).}
+\end{tabular}%
+}
+\end{table*}
+
+\begin{table}[t]
+\centering
+\caption{Scaling Embargoed ($\ge 28$\,d) Recalibration Across All 8 Expanded STEM Sites ($n=171{,}263$ Post-AI Posts; Equal-Site Macro Averages).}
+\label{tab:scaling_8stem}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{Protocol} & \textbf{Macro ECE} & \textbf{Brier} & \textbf{Novice ECE} & \textbf{Micro ECE} & \textbf{Sites Beat \texttt{M7}} \\
+\midrule
+\texttt{M0}: Static Pre-AI & $9.95\%$ & $0.2361$ & $10.90\%$ & $11.83\%$ & -- \\
+\texttt{M6}: Qtr 24m Retrain & $8.76\%$ & -- & -- & -- & -- \\
+\texttt{M7}: Mo 6m Retrain & $7.07\%$ & $0.2343$ & -- & $2.28\%$ & (ref; AUC $0.5384$) \\
+\midrule
+\texttt{M4}: Per-Site Platt & \textbf{3.15\%} & \textbf{0.2261} & \textbf{3.81\%} & \textbf{1.55\%} & \textbf{8/8 ECE, 8/8 Brier} \\
+\texttt{M5}: Per-Site EWMA & $3.54\%$ & $0.2262$ & $3.87\%$ & -- & 7/8 ECE, \textbf{8/8 Brier} \\
+\bottomrule
+\multicolumn{6}{l}{\footnotesize 15m macro Newey-West HAC ($L=3$): \texttt{M4}/\texttt{M5} beat \texttt{M7} on ECE, Brier, and AUC}\\
+\multicolumn{6}{l}{\footnotesize (all $p_{\text{HAC}}<0.0001$; \texttt{M5} highest macro AUC $0.5522$). Both beat \texttt{M6} on 8/8 sites.}
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.90\textwidth]{figures/fig9_v3_online_recalibration_and_fairness.pdf}
+    \caption{Strictly 14-day-embargoed online calibration and subgroup fairness audit ($n=44{,}230$ primary STEM questions). (a)~Quarterly 24m retraining (\texttt{M6}, $8.92\%$ ECE) lags structural shocks, whereas zero-retraining \texttt{M3} ($1.59\%$) and $O(1)$ per-site EWMA \texttt{M5} ($2.27\%$) win 13/15 months ($p_{\text{HAC}}\le 0.0087$); (b)~Per-site \texttt{M5} harmonizes discipline ECE and slashes first-time asker overconfidence ($11.89\% \to 3.60\%$).}
+    \label{fig:v3_online_recal}
+\end{figure*}
+
+\paragraph{Calibration Drift Without Rank-Order Drift.}
+Evaluating four model families (\texttt{LogReg}, structural \texttt{HistGBDT}, \texttt{HistGBDT+Novelty}, \texttt{TF-IDF LogReg}) under strict chronological splits ($N=276{,}623$, Train \texttt{2019-07..2021-12}, Val-Pre \texttt{2022-01..11}, Test-Post \texttt{2022-12..2024-02}; Appendix Table~\ref{tab:ml_drift}, Figure~\ref{fig:v2_ml_drift}) shows \texttt{answered\_14d} ROC-AUC stays stable relative to controls ($\Delta\text{AUC}_{\text{DiD}}=+0.0007$ to $+0.0154$, all $p>0.10$), while zero-OOV Hash-Novelty improves out-of-time STEM AUC ($+0.0028, p=0.0004$). Yet falling base answer rates on high-volume \texttt{stats} ($-10.11$\,pp, $\Delta\text{ECE}=+9.20$\,pp) and \texttt{physics} ($-8.31$\,pp, $+8.16$\,pp) push pooled STEM ECE from $2.76\%$ to $10.62\%$ ($+4.76$\,pp DiD vs.\ controls; reconciled with equal-site $G=14$ $\Delta\text{ECE}=+4.90$\,pp, $p_{\text{RI}}=0.152$, and $G=18$ independent per-site models $+4.04$\,pp, $p_{t_{16}}=0.049$, borderline $p_{\text{WCB}}=0.0532$, 2s $p_{\text{RI}}=0.0538$, 1s $0.0265$).
+
+\paragraph{Delay-Aware Online Recalibration and Subgroup Fairness.}
+Rather than claiming algorithmic novelty, we audit how standard recalibrators behave under exact 14-day label embargoes using 15-month Newey-West HAC and circular block-bootstrap tests (Table~\ref{tab:online_recal}, Figure~\ref{fig:v3_online_recal}, Appendix Figure~\ref{fig:v3b_ablations}). Quarterly 24-month tree retraining (\texttt{M6}) lags at $8.92\%$ ECE, whereas zero-retraining \texttt{M3} ($78$\,ms, $1.59\%$), \texttt{M4} ($260$\,ms, $2.27\%$), and $O(1)$ \texttt{M5} ($148$\,ms, $2.27\%$) beat both static \texttt{M0} ($p_{\text{HAC}}\le 0.0029$) and \texttt{M6} ($p_{\text{HAC}}\le 0.0087$, 13/15 mos), and beat aggressive monthly 6-month retraining (\texttt{M7}, $2.88\%$ ECE, $2{,}052$\,ms) on monthly Brier score (\texttt{M4}/\texttt{M5} $p_{\text{HAC}}=0.0062$--$0.0212$; hybrid \texttt{M8} $1.43\%$ ECE, Brier $p_{\text{HAC}}=0.00019$). Although global 1-param \texttt{M2} matches \texttt{M3} on pooled monthly ECE ($p_{\text{HAC}}=0.992$), 2-param \texttt{M4} outperforms 1-param \texttt{M5} on high-dimensional \texttt{TF-IDF} logits ($1.80\%$ vs.\ $4.13\%$), generalizes to \texttt{closed\_14d} (cutting ECE $76.0\%$ on \texttt{HistGBDT} and $86.6\%$ on \texttt{TF-IDF}), holds across \texttt{stats}-excluded (\texttt{M4} $8.96\% \to 1.65\%$) and homework-only (\texttt{M3} $8.95\% \to 1.31\%$ / \texttt{M5} $2.56\%$) strata, and per-site \texttt{M5} resolves severe novice equity gaps (slashing first-time asker ECE $11.89\% \to 3.60\%$, $-69.7\%$, and harmonizing all four sites to $0.97\%$--$3.24\%$).
+
+\paragraph{Scaling to All 8 Expanded STEM Sites ($n=171{,}263$, 1-Month Embargo).}
+Multi-community scaling (Table~\ref{tab:scaling_8stem}) exposes a decisive operational failure mode of short-window retraining: across all 8 equal-weighted STEM sites, static \texttt{M0} suffers $9.95\%$ macro ECE ($10.90\%$ novice ECE), quarterly \texttt{M6} lags at $8.76\%$, and monthly 6-month retraining \texttt{M7} degrades to $7.07\%$ macro ECE ($0.2343$ Brier, $0.5384$ AUC) by overfitting smaller communities (\texttt{biology} $13.46\%$, \texttt{astronomy} $10.75\%$, \texttt{cs} $9.66\%$, \texttt{chemistry} $8.40\%$). Zero-retraining per-site Platt \texttt{M4} ($3.15\%$ macro ECE, $-68.4\%$; $0.2261$ Brier; $3.81\%$ novice ECE; $1.55\%$ micro ECE) beats \emph{both} \texttt{M6} and \texttt{M7} on ECE and Brier across \textbf{all 8/8 STEM sites} (including \texttt{math} $1.27\%$ vs.\ $1.73\%$ and \texttt{electronics} $1.26\%$ vs.\ $2.77\%$), while $O(1)$ EWMA \texttt{M5} ($3.54\%$ macro ECE; $0.2262$ Brier; highest macro AUC $0.5522$; $3.87\%$ novice ECE) beats \texttt{M6} on 8/8 sites and beats \texttt{M7} on 8/8 Brier and 7/8 ECE (all except high-volume \texttt{math}: $2.78\%$ vs.\ $1.73\%$). Both \texttt{M4} and \texttt{M5} decisively beat \texttt{M7} across monthly macro ECE, Brier, and AUC (all $p_{\text{HAC}}<0.0001$; \texttt{M4} vs.\ \texttt{M6} ECE/Brier $p_{\text{HAC}}<0.0001$, AUC $p_{\text{HAC}}=0.069$).
+
+\section{Full 17-Site 2018--2026 Multi-Wave Trajectory}
+\label{sec:extended2026}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.90\textwidth]{figures/fig12_v5_expanded_2026_panel.pdf}
+    \caption{Full 17-site 2018--2026 API v2.3 causal volume audit ($G=14$ main panel, $1{,}498$ site-months + 3 companion sites; $799/799$ monthly API cells). (a)~Pre-period deseasonalized quarterly Event-Study (ref 2022Q3, 95\% site-clustered CIs) showing Wave~1/2a tracking controls through 2025Q4 before 2026 decoupling ($-0.4532, p_{\text{WCB}}=0.043$, 2s $p_{\text{RI}}=0.081$; 210-combo Alg-4 SDID $-0.5718, p_{\text{exact}}=0.014$); (b)~2026 calibrated contraction across all 17 sites ($-66.3\%$ to $-93.4\%$).}
+    \label{fig:expanded_2026}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{Extended 2018--2026 Multi-Wave Causal Panel Across All 17 Communities ($G=14$ Main Panel, $1{,}498$ Site-Months + 3 Companions) and Unified-\texttt{WORD\_RE} 2025--2026 Complexity Persistence ($n=200$ Recent Posts/Site Across 5 Sites).}
+\label{tab:wave2_2026}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrrrr}
+\toprule
+\textbf{Group} & \textbf{Site} & \textbf{Overlap $r$} & \textbf{Pre Q/mo} & \textbf{2026 Q/mo ($\Delta\%$)} & \textbf{Pre Comp.} & \textbf{W1 Comp.} & \textbf{2025--26 Comp. (SE)} & \textbf{Win99 $\Delta_{\text{26-Pre}}$} \\
+\midrule
+\multirow{4}{*}{Treated STEM}
+ & \texttt{cs}        & $0.850$ &   380.8 &  28.9 ($-92.4\%$) & $5.4336$ & $5.5401$ & $5.7071$ ($0.0964$) & $+0.2675$ \\
+ & \texttt{stats}     & $0.686$ & 1,558.7 & 145.7 ($-90.7\%$) & -- & -- & -- & -- \\
+ & \texttt{chemistry} & $0.970$ &   327.5 &  41.4 ($-87.4\%$) & $4.8973$ & $4.9602$ & $5.0920$ ($0.0723$) & $+0.1901$ \\
+ & \texttt{physics}   & $0.894$ & 1,803.6 & 257.5 ($-85.7\%$) & $5.2584$ & $5.4220$ & $5.4554$ ($0.0883$) & $+0.1900$ \\
+\midrule
+\multirow{3}{*}{Indoor Controls}
+ & \texttt{chess}     & $0.995$ &    72.0 &  15.0 ($-79.1\%$) & $4.6947$ & $4.7377$ & $4.8503$ ($0.0672$) & $+0.1516$ \\
+ & \texttt{music}     & $0.999$ &   212.0 &  38.0 ($-82.1\%$) & $4.5734$ & $4.6083$ & $4.6339$ ($0.0544$) & $+0.0572$ \\
+ & Other 8 controls   & $0.945$--$0.999$ & $32.1$--$436.5$ & $3.9$--$115.3$ ($-70.6\%$ to $-93.4\%$) & -- & -- & -- & -- \\
+\midrule
+\multicolumn{9}{l}{\textbf{2025--2026 Complexity DiD (5 sites, $n=1{,}000$):} Raw $+0.1136$; 99\%-Winsorized $+0.1115$. \textbf{$G=14$ W2b (2026):} TWFE $-0.4532$ ($p_{\text{WCB}}=0.043$, 2s $p_{\text{RI}}=0.081$); 210-combo Alg-4 SDID $-0.5718$ ($p_{\text{exact}}=0.014$).} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+Stitching all $799/799$ monthly API v2.3 counts (\texttt{2023-01..2026-11}) onto our Archive panel across all 17 sites ($1{,}498$ main site-months; overlap $r=0.945$--$0.999$ controls, $0.686$--$0.970$ STEM; Figure~\ref{fig:expanded_2026}, Table~\ref{tab:wave2_2026}, Appendix Figure~\ref{fig:multiwave}) yields three late-horizon findings: (i)~steep platform-wide absolute contraction by 2026 across all 17 communities (STEM $-85.7\%$ to $-92.4\%$, incl.\ \texttt{stats} $-90.7\%$; 10 indoor controls $-70.6\%$ to $-93.4\%$; companion \texttt{cseducators} $-89.0\%$, \texttt{academia} $-84.3\%$, \texttt{matheducators} $-66.3\%$); (ii)~STEM tracked the 10 indoor controls through late 2025 (Wave~1 $+0.1297, p_{\text{WCB}}=0.309$; Wave~2a $+0.0513, p_{\text{WCB}}=0.751$; pooled Wave~2 $-0.1292, p_{\text{WCB}}=0.480$); and (iii)~in Wave~2b (\texttt{2026-01..11}, $<1$ yr old, pre-Roomba), STEM decouples sharply: full-rank TWFE reaches $-0.4532$ ($p_{\text{cl}}=0.032, p_{t_{13}}=0.052, p_{\text{WCB}}=0.043$, 2s $p_{\text{RI}}=0.081$, 1s $0.039$; Roomba bounds $-0.5392$ [$p_{\text{WCB}}=0.030$] to $-0.4446$ [$p_{\text{WCB}}=0.054$]) and exact 210-combo Alg-4 SDID reaches $-0.5718$ ($p_{\text{exact}}=0.014$). Point estimates remain strictly negative across every LOTO ($[-0.5540, -0.3291]$) and LODO ($[-0.5287, -0.3755]$) subset, while excluding \texttt{stats} ($G=13$) attenuates power ($-0.4071, p_{\text{WCB}}=0.101$) and COVID-19 pre-trends warrant framing Wave~2b carefully as late-horizon decoupling nested inside platform-wide contraction. Meanwhile, unified-\texttt{WORD\_RE} evaluation of $1{,}000$ recent 2025--2026 bodies across 5 sites confirms persistently elevated STEM elaboration ($+0.1115$ winsorized DiD).
+
+\section{Discussion, Ethical Impact, and Conclusion}
+\label{sec:discussion}
+Our falsification-driven audit refines narratives of generative AI in online knowledge communities. During Wave~1, public STEM Q\&A saw neither a differential volume collapse nor a veteran-expert exodus; instead, lower-tail natural-language prose elaboration rose ($G=18$ pure-prose $Q_{25}$ $p_{\text{RI}}=0.0086$; equal-site Tag-FE $p_{\text{RI}}=0.0062$) alongside sign-reversing within-user homework-intent exit, whereas organic user maturation explained raw within-user length growth, most raw answerability decline, and $G=18$ Kitagawa turnover. Operationally, post-2022 base-rate drops create severe probability overconfidence that lightweight delay-aware recalibrators (\texttt{M4}/\texttt{M5}) fix across all 8/8 STEM sites far more reliably than periodic full retraining, preceding steep 2026 platform-wide contraction with late-horizon STEM decoupling.
+
+\paragraph{Operational Implications for Online Q\&A Platforms.}
+(1)~Monitor \emph{per-community and novice calibration error} rather than aggregate ROC-AUC alone, because base-rate shocks inflict severe overconfidence on first-time askers even when ranking remains stable; (2)~default to \emph{zero-retraining delay-aware per-site recalibration} (2-parameter Platt \texttt{M4} or $O(1)$ EWMA \texttt{M5}) instead of short-window full retraining, which overfits smaller sites; and (3)~use zero-OOV lexical representations (\texttt{HashingVectorizer}) to prevent silent OOV attenuation across dynamic topics.
+
+\paragraph{Limitations.}
+(1)~Stack Exchange lacks verified student enrollment metadata (we scope strictly to public STEM Q\&A and report \texttt{stats}-excluded and homework-stratified bounds); (2)~while code/LaTeX bloat is ruled out, prose length is not human-verified cognitive difficulty (our replication package ships an offline double-blind HTML annotation workbench and stratified IPW-PPI++ CLI bound to \texttt{ppi\_gold\_sample\_blinded.csv}); (3)~COVID-19 pre-trends affect volume levels, $N_0=10$ limits $G=18$ Alg-4 SDID to 45 draws, and 2025--2026 body complexity spans 5 sites ($n=1{,}000$).
+
+\paragraph{Broader Impact and Ethical Considerations.}
+All Archive.org Stack Exchange XML dumps and Stack Exchange API v2.3 aggregate counts are publicly accessible CC BY-SA data. Our analyses operate exclusively on pseudonymous numeric \texttt{OwnerUserId} integers in aggregate without user deanonymization, cross-platform linkage, individual profiling, or experimental intervention on live communities. Releasing an anonymized replication package (SHA-256 receipts, isolated expansion pipelines, cached API counts, and human-gold tooling) supports transparent auditing of AI-era platform governance without exposing any personal identifiers.
+
+\FloatBarrier
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\clearpage
+\section*{Paper and Ethics Checklist (AAAI / ICWSM)}
+\label{sec:checklist}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt,topsep=3pt]
+    \item \textbf{Main Theoretical and Empirical Claims:} \emph{Yes.} All claims are strictly bounded to public STEM Q\&A ecosystems, with small-cluster $p$-values, pre-AI placebos, and falsification failures reported transparently (Sections~\ref{sec:demand}--\ref{sec:extended2026}).
+    \item \textbf{Assumptions and Limitations:} \emph{Yes.} Lack of verified student enrollment metadata, prose-length vs.\ cognitive-difficulty construct boundary, COVID-19 pre-trends, and small-$N_0$ SDID draw limits are explicitly documented in Section~\ref{sec:discussion}.
+    \item \textbf{Data Availability and Provenance:} \emph{Yes.} All 17 frozen Archive.org dumps (2008--2024) are locked via \texttt{MANIFEST.sha256} (23 files) under public CC BY-SA licenses; the 4 isolated expansion dumps and 799/799 API v2.3 monthly counts are documented and cached in the anonymous replication package.
+    \item \textbf{Code, Preprocessing, and Reproducibility:} \emph{Yes.} Stream-XML parsers, causal/falsification scripts, embargoed ML recalibration pipelines, and plotting scripts are included in the anonymized replication archive with verified dependency pins.
+    \item \textbf{Statistical Uncertainty and Multiple Specifications:} \emph{Yes.} Core cross-site panel estimates report small-cluster inference (conservative $t_{G-1}$, Webb-6 wild cluster bootstrap-$t$ with $B=4{,}999$, exact Fisher randomization up to $43{,}758$ permutations, Alg-4 SDID, and LOTO/LODO bounds), while online recalibration comparisons report monthly Newey-West HAC and circular block-bootstrap tests.
+    \item \textbf{Human Subjects, Privacy, and Terms of Service:} \emph{Yes.} Secondary aggregate analysis of public CC BY-SA Archive.org dumps and public Stack Exchange API v2.3 endpoints respecting rate limits; no user interaction, no private data, and no attempt to deanonymize pseudonymous integer IDs.
+    \item \textbf{Human Annotation Tooling:} \emph{NA / Tooling Only.} No crowdsourced or newly collected human labels are reported in this manuscript; our auxiliary Bloom diagnostic relies on an explicitly labeled silver rubric, and an offline double-blind HTML annotation workbench is shipped for future independent human-gold validation.
+    \item \textbf{Potential Negative Societal Impacts:} \emph{Yes.} Over-interpreting raw posting drops or uncalibrated ML scores could harm newcomers or drive punitive moderation; our falsification audit and per-site recalibration mitigate both risks (Section~\ref{sec:discussion}).
+\end{enumerate}
+
+\clearpage
+\appendix
+\section{Discipline Heterogeneity and Primary Wave 1 Figures}
+\label{app:mechanism}
+This appendix provides single-site Conley-Taber heterogeneity and strike-free Spring DDD tests (Table~\ref{tab:heterogeneity}) and the supporting seasonality, trajectory, event-study, and heterogeneity visualizations (Figures~\ref{fig:semester_pulse}--\ref{fig:heterogeneity}).
+
+\begin{table}[htbp]
+\centering
+\caption{Cross-Discipline Heterogeneity: Conley-Taber Exact Randomization ($N_1=1$ vs.\ 10 Controls, min $p_{\text{CT}}=0.0909$), Kitagawa $\Delta_{\text{NC}}$, and Strike-Free Spring DDD (\texttt{Mar--Apr} vs.\ \texttt{Jan/Sep/Dec}).}
+\label{tab:heterogeneity}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{Discipline} & \textbf{Comp.\ DiD} & \textbf{CT More Ext.} & \textbf{Kitagawa $\Delta_{\text{NC}}$} & \textbf{Spring DDD} & \textbf{$p_{\text{cl}}$/$p_{\text{CT}}$} \\
+\midrule
+\texttt{physics}   & $+0.1394$ & $1/10$ ($0.182$) & $+0.0777$ & $+0.0156$ & $0.795$/$1.000$ \\
+\texttt{stats}     & $+0.1324$ & $1/10$ ($0.182$) & $+0.1326$ & $+0.1612$ & $0.007$/$0.455$ \\
+\texttt{cs}        & $+0.0820$ & $3/10$ ($0.364$) & $+0.0956$ & $-0.1338$ & $0.026$/$0.455$ \\
+\texttt{chemistry} & $-0.0080$ & $10/10$ ($1.000$)& $+0.1060$ & $-0.2185$ & $0.0003$/$0.273$ \\
+\midrule
+Coursework-3 & -- & -- & -- & $-0.1122$ & $0.206$/-- \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/fig3_semester_pulse_flattening.pdf}
+    \caption{Calendar-month profile of normalized STEM volume (Pre- vs.\ Post-ChatGPT).}
+    \label{fig:semester_pulse}
+\end{figure}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.86\textwidth]{figures/fig1_volume_trajectories.pdf}
+    \caption{Normalized monthly question volume trajectories (2018-01--2024-02; Pre-ChatGPT mean $=100$) for 4 STEM vs.\ 10 indoor control sites.}
+    \label{fig:volume_ts}
+\end{figure*}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.86\textwidth]{figures/fig2_event_studies_2x2.pdf}
+    \caption{Pre-period deseasonalized monthly Event-Study estimates ($k=0$ at 2022-11, 95\% site-clustered CIs). Panel~B displays flat pre-trends ($p=0.916$) and mean post ATT $+0.0805$.}
+    \label{fig:event_studies}
+\end{figure*}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.88\textwidth]{figures/fig4_discipline_heterogeneity.pdf}
+    \caption{Cross-discipline heterogeneity: (A)~single-site complexity DiD and Conley-Taber rank; (B)~Kitagawa $\Delta_{\text{NC}}$ vs.\ 10-control IQR; (C)~strike-free Spring DDD.}
+    \label{fig:heterogeneity}
+\end{figure*}
+
+\FloatBarrier
+\section{Full ML Concept-Drift Benchmark and Ablation Figures}
+\label{app:ml}
+Table~\ref{tab:ml_drift} summarizes the strict chronological concept-drift benchmark across all four model families and both binary triage tasks ($N=276{,}623$), accompanied by static Q1 Platt recovery (Figure~\ref{fig:v2_ml_drift}) and the full retraining-ablation, cross-architecture, and 4-block mediation panel (Figure~\ref{fig:v3b_ablations}).
+
+\begin{table*}[t]
+\centering
+\caption{Strict Chronological ML Concept-Drift Benchmark ($N=276{,}623$ Questions: Train 2019-07--2021-12, Val-Pre 2022-01--2022-11, Test-Post 2022-12--2024-02).}
+\label{tab:ml_drift}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrrrr}
+\toprule
+\textbf{Task} & \textbf{Model Family} & \textbf{STEM Pre AUC} & \textbf{STEM Post AUC} & \textbf{Ctrl $\Delta$AUC} & \textbf{DiD $\Delta$AUC ($p$)} & \textbf{STEM $\Delta$ECE} & \textbf{Ctrl $\Delta$ECE} & \textbf{DiD $\Delta$ECE} \\
+\midrule
+\multirow{4}{*}{\texttt{answered\_14d}}
+ & \texttt{LogReg} (Full)$^\dagger$ & $0.6330$ & $0.6289$ & $-0.0085$ & $+0.0044$ ($0.644$) & $+7.63$\,pp & $+3.60$\,pp & $+4.03$\,pp \\
+ & \texttt{HistGBDT} (Base Struct.) & $0.6278$ & $0.6227$ & $-0.0079$ & $+0.0028$ ($0.771$) & $+7.91$\,pp & $+3.18$\,pp & $+4.72$\,pp \\
+ & \texttt{HistGBDT} (+Novelty)$^\dagger$ & $0.6355$ & $0.6333$ & $-0.0028$ & $+0.0007$ ($0.946$) & $+7.84$\,pp & $+3.33$\,pp & $+4.51$\,pp \\
+ & \texttt{TF-IDF} Lexical \texttt{LogReg} & $0.6676$ & $0.6784$ & $-0.0046$ & $+0.0154$ ($0.107$) & $+5.41$\,pp & $+2.55$\,pp & $+2.86$\,pp \\
+\midrule
+\multirow{4}{*}{\texttt{closed\_14d}}
+ & \texttt{LogReg} (Full)$^\dagger$ & $0.6845$ & $0.6846$ & $-0.0067$ & $+0.0068$ ($0.572$) & $+1.84$\,pp & $+1.05$\,pp & $+0.79$\,pp \\ \\
+ & \texttt{HistGBDT} (Base Struct.) & $0.6907$ & $0.6886$ & $-0.0064$ & $+0.0044$ ($0.726$) & $+2.12$\,pp & $+1.22$\,pp & $+0.90$\,pp \\
+ & \texttt{HistGBDT} (+Novelty)$^\dagger$ & $0.6920$ & $0.6893$ & $-0.0134$ & $+0.0107$ ($0.395$) & $+2.15$\,pp & $+1.47$\,pp & $+0.67$\,pp \\
+ & \texttt{TF-IDF} Lexical \texttt{LogReg} & $0.7108$ & $0.7198$ & $-0.0182$ & $+0.0272$ ($0.028$) & $+2.29$\,pp & $+0.74$\,pp & $+1.56$\,pp \\
+\bottomrule
+\multicolumn{9}{l}{\footnotesize $^\dagger$Baseline benchmark uses pre-Dec~2022 TF-IDF Archive-NN features ($+4.51$\,pp DiD $\Delta$ECE); replacing with zero-OOV Hash-Novelty yields $+4.76$\,pp DiD $\Delta$ECE ($2.76\% \to 10.62\%$ STEM, $+0.0028$ AUC, $p=0.0004$).}
+\end{tabular}%
+}
+\end{table*}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.88\textwidth]{figures/fig7_v2_concept_drift_and_recalibration.pdf}
+    \caption{Operational concept-drift audit on \texttt{answered\_14d}: stable ROC-AUC vs.\ pooled STEM ECE surge ($+4.76$\,pp zero-OOV Hash-Novelty) and static Q1 Platt recovery ($-38.4\%$).}
+    \label{fig:v2_ml_drift}
+\end{figure*}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.88\textwidth]{figures/fig10_v3b_recal_ablations_and_missing95.pdf}
+    \caption{Retraining ablations (\texttt{M0}--\texttt{M8}), cross-architecture and \texttt{closed\_14d} generalization, and 4-block User+YM FE mediation.}
+    \label{fig:v3b_ablations}
+\end{figure*}
+
+\FloatBarrier
+\section{Five-Site 2025--2026 Complexity Persistence Figure}
+\label{app:2026}
+Figure~\ref{fig:multiwave} visualizes the five-site multi-wave volume trajectory alongside the unified-\texttt{WORD\_RE} 2025--2026 body-text structural complexity audit ($n=200$ recent posts per site across \texttt{cs}, \texttt{chemistry}, \texttt{physics}, \texttt{chess}, and \texttt{music}).
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.88\textwidth]{figures/fig5_multiwave_2018_2026.pdf}
+    \caption{Five-site trajectory and unified-\texttt{WORD\_RE} 2025--2026 body-text elaboration persistence ($n=200$ posts/site, $\pm 1.96$ SE).}
+    \label{fig:multiwave}
+\end{figure*}
+
+\end{document}

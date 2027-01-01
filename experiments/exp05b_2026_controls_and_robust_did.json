@@ -1,0 +1,158 @@
+{
+  "exp_id": "exp05b_2026_controls_and_robust_did",
+  "elapsed_sec": 8.5,
+  "unified_word_re_2026_complexity": {
+    "cs": {
+      "tokenizer": "WORD_RE_UNIFIED",
+      "pre_2018_2022_mean": 5.4336,
+      "w1_2023_2024_mean": 5.5401,
+      "w2_2026_mean": 5.7071,
+      "w2_2026_se": 0.0964,
+      "w2_2026_median": 5.534,
+      "w2_2026_winsor99_mean": 5.7011,
+      "delta_w1_vs_pre": 0.1065,
+      "delta_w2_vs_pre": 0.2736,
+      "delta_w2_vs_w1": 0.1671,
+      "octnov_same_season_pre": 5.4167,
+      "octnov_same_season_w1": 5.5291,
+      "date_range_2026": "2026-02-13..2026-11-22",
+      "n_2026": 200
+    },
+    "chemistry": {
+      "tokenizer": "WORD_RE_UNIFIED",
+      "pre_2018_2022_mean": 4.8973,
+      "w1_2023_2024_mean": 4.9602,
+      "w2_2026_mean": 5.092,
+      "w2_2026_se": 0.0723,
+      "w2_2026_median": 5.0844,
+      "w2_2026_winsor99_mean": 5.0874,
+      "delta_w1_vs_pre": 0.0629,
+      "delta_w2_vs_pre": 0.1946,
+      "delta_w2_vs_w1": 0.1317,
+      "octnov_same_season_pre": 4.8753,
+      "octnov_same_season_w1": 4.8989,
+      "date_range_2026": "2026-05-15..2026-11-29",
+      "n_2026": 200
+    },
+    "physics": {
+      "tokenizer": "WORD_RE_UNIFIED",
+      "pre_2018_2022_mean": 5.2584,
+      "w1_2023_2024_mean": 5.422,
+      "w2_2026_mean": 5.4554,
+      "w2_2026_se": 0.0883,
+      "w2_2026_median": 5.2708,
+      "w2_2026_winsor99_mean": 5.4484,
+      "delta_w1_vs_pre": 0.1636,
+      "delta_w2_vs_pre": 0.197,
+      "delta_w2_vs_w1": 0.0334,
+      "octnov_same_season_pre": 5.2818,
+      "octnov_same_season_w1": 5.4527,
+      "date_range_2026": "2026-10-24..2026-11-30",
+      "n_2026": 200
+    },
+    "chess": {
+      "tokenizer": "WORD_RE_UNIFIED",
+      "pre_2018_2022_mean": 4.6947,
+      "w1_2023_2024_mean": 4.7377,
+      "w2_2026_mean": 4.8503,
+      "w2_2026_se": 0.0672,
+      "w2_2026_median": 4.8656,
+      "w2_2026_winsor99_mean": 4.8463,
+      "delta_w1_vs_pre": 0.043,
+      "delta_w2_vs_pre": 0.1556,
+      "delta_w2_vs_w1": 0.1126,
+      "octnov_same_season_pre": 4.7216,
+      "octnov_same_season_w1": 4.6362,
+      "date_range_2026": "2025-10-30..2026-11-30",
+      "n_2026": 200
+    },
+    "music": {
+      "tokenizer": "WORD_RE_UNIFIED",
+      "pre_2018_2022_mean": 4.5734,
+      "w1_2023_2024_mean": 4.6083,
+      "w2_2026_mean": 4.6339,
+      "w2_2026_se": 0.0544,
+      "w2_2026_median": 4.6299,
+      "w2_2026_winsor99_mean": 4.6306,
+      "delta_w1_vs_pre": 0.035,
+      "delta_w2_vs_pre": 0.0606,
+      "delta_w2_vs_w1": 0.0256,
+      "octnov_same_season_pre": 4.5552,
+      "octnov_same_season_w1": 4.7159,
+      "date_range_2026": "2026-06-14..2026-11-30",
+      "n_2026": 200
+    }
+  },
+  "complexity_2026_did_stem3_vs_ctrl2": {
+    "stem3_mean_delta_w2_vs_pre": 0.2217,
+    "ctrl2_mean_delta_w2_vs_pre": 0.1081,
+    "raw_did_2026": 0.1136,
+    "winsor99_did_2026": 0.1115
+  },
+  "multi_wave_robust_inference": {
+    "w1_est": -0.0866,
+    "w2_est": -0.2377,
+    "w2_minus_w1": -0.1511,
+    "site_clustered_G5": {
+      "w1_se": 0.189,
+      "w1_p": 0.6466,
+      "w2_se": 0.2378,
+      "w2_p": 0.3176,
+      "acc_p": 0.2719
+    },
+    "newey_west_hac6": {
+      "w1_se": 0.069,
+      "w1_p": 0.2091,
+      "w2_se": 0.0973,
+      "w2_p": 0.0146
+    },
+    "newey_west_hac12": {
+      "w1_se": 0.0824,
+      "w1_p": 0.2928,
+      "w2_se": 0.1156,
+      "w2_p": 0.0397,
+      "acc_p": 0.1884
+    },
+    "roomba_deletion_sensitivity_bounds": {
+      "uncalibrated_raw_api": {
+        "w1_est": -0.0945,
+        "w2_est": -0.3069,
+        "w2_se_hac12": 0.1176,
+        "w2_p_hac12": 0.0091
+      },
+      "mean_overlap_ratio_cal": {
+        "w1_est": -0.0866,
+        "w2_est": -0.2377,
+        "w2_se_hac12": 0.1156,
+        "w2_p_hac12": 0.0397
+      },
+      "end_overlap_ratio_bound": {
+        "w1_est": -0.085,
+        "w2_est": -0.2231,
+        "w2_se_hac12": 0.1182,
+        "w2_p_hac12": 0.059
+      }
+    },
+    "wave2a_aged_vs_wave2b_2026_split": {
+      "w1_2022_12_to_2024_04": {
+        "est": -0.088,
+        "p_hac12": 0.2785
+      },
+      "w2a_aged_2024_05_to_2025_11": {
+        "est": -0.0248,
+        "p_hac12": 0.8156
+      },
+      "w2b_fresh_2026_01_to_2026_11": {
+        "est": -0.6287,
+        "p_hac12": 0.0
+      }
+    }
+  },
+  "tag_fe_complexity_site_month_clustered": {
+    "post_coef": 0.1416,
+    "se_site_month_cluster": 0.0126,
+    "p_site_month_cluster": 2.9778494317895326e-29,
+    "n_clusters_site_month": 296,
+    "note": "STEM-only within-tag before/after decomposition (not cross-site DiD)"
+  }
+}

@@ -1,0 +1,440 @@
+{
+  "experiment": "exp13_small_cluster_ri_and_lodo_audit",
+  "exact_ri_and_webb6_wcb": {
+    "mean_complexity_raw": {
+      "n_obs": 1036,
+      "twfe_beta": 0.08648,
+      "se_cluster": 0.04637,
+      "t_cluster": 1.865,
+      "p_cluster": 0.0622,
+      "p_ri_exact_1001": 0.0979,
+      "p_ri_one_sided_pos": 0.041,
+      "ri_rank_more_extreme": "98/1001",
+      "p_wcb_webb6_4999": 0.1038,
+      "description": "Pillar 1: Structural Complexity"
+    },
+    "log_q_total": {
+      "n_obs": 1036,
+      "twfe_beta": 0.15172,
+      "se_cluster": 0.11344,
+      "t_cluster": 1.337,
+      "p_cluster": 0.1811,
+      "p_ri_exact_1001": 0.2018,
+      "p_ri_one_sided_pos": 0.1009,
+      "ri_rank_more_extreme": "202/1001",
+      "p_wcb_webb6_4999": 0.2058,
+      "description": "Pillar 2: Log Monthly Volume"
+    },
+    "got_ans_14d_rate": {
+      "n_obs": 1036,
+      "twfe_beta": -0.02193,
+      "se_cluster": 0.02315,
+      "t_cluster": -0.947,
+      "p_cluster": 0.3435,
+      "p_ri_exact_1001": 0.3836,
+      "p_ri_one_sided_pos": 0.8072,
+      "ri_rank_more_extreme": "384/1001",
+      "p_wcb_webb6_4999": 0.3336,
+      "description": "Pillar 2: 14-Day Answer Rate"
+    },
+    "novice_ret_90d_rate": {
+      "n_obs": 1008,
+      "twfe_beta": -0.00353,
+      "se_cluster": 0.01282,
+      "t_cluster": -0.276,
+      "p_cluster": 0.7827,
+      "p_ri_exact_1001": 0.7952,
+      "p_ri_one_sided_pos": 0.5864,
+      "ri_rank_more_extreme": "796/1001",
+      "p_wcb_webb6_4999": 0.7776,
+      "description": "Pillar 2: Novice 90-Day Retention"
+    },
+    "answerer_gini_14d": {
+      "n_obs": 1036,
+      "twfe_beta": 0.01347,
+      "se_cluster": 0.02261,
+      "t_cluster": 0.596,
+      "p_cluster": 0.5515,
+      "p_ri_exact_1001": 0.5864,
+      "p_ri_one_sided_pos": 0.2967,
+      "ri_rank_more_extreme": "587/1001",
+      "p_wcb_webb6_4999": 0.531,
+      "description": "Pillar 2: 14-Day Answerer Gini"
+    },
+    "core_expert_retention_90d": {
+      "n_obs": 1008,
+      "twfe_beta": 0.00994,
+      "se_cluster": 0.02359,
+      "t_cluster": 0.421,
+      "p_cluster": 0.6737,
+      "p_ri_exact_1001": 0.7502,
+      "p_ri_one_sided_pos": 0.3866,
+      "ri_rank_more_extreme": "751/1001",
+      "p_wcb_webb6_4999": 0.6606,
+      "description": "Pillar 5: Core Expert 90-Day Retention"
+    },
+    "close_offtopic_rate_14d": {
+      "n_obs": 1036,
+      "twfe_beta": -0.00516,
+      "se_cluster": 0.01506,
+      "t_cluster": -0.343,
+      "p_cluster": 0.732,
+      "p_ri_exact_1001": 0.6144,
+      "p_ri_one_sided_pos": 0.7303,
+      "ri_rank_more_extreme": "615/1001",
+      "p_wcb_webb6_4999": 0.7152,
+      "description": "Pillar 5: 14-Day Off-Topic Closure Rate"
+    },
+    "hash_nn5_novelty": {
+      "n_obs": 784,
+      "twfe_beta": -0.00383,
+      "se_cluster": 0.00321,
+      "t_cluster": -1.192,
+      "p_cluster": 0.2331,
+      "p_ri_exact_1001": 0.3556,
+      "p_ri_one_sided_pos": 0.8242,
+      "ri_rank_more_extreme": "356/1001",
+      "p_wcb_webb6_4999": 0.198,
+      "description": "Pillar 5: Zero-OOV Hash NN5 Novelty"
+    }
+  },
+  "loto_lodo_sensitivity": {
+    "mean_complexity_raw": {
+      "loto_range": [
+        0.06884,
+        0.11796
+      ],
+      "lodo_range": [
+        0.06666,
+        0.09944
+      ],
+      "loto_by_site": {
+        "drop_chemistry": {
+          "beta": 0.11796,
+          "se_cl": 0.0356,
+          "p_cl": 0.0009
+        },
+        "drop_cs": {
+          "beta": 0.08796,
+          "se_cl": 0.05583,
+          "p_cl": 0.1151
+        },
+        "drop_physics": {
+          "beta": 0.06884,
+          "se_cl": 0.05039,
+          "p_cl": 0.1718
+        },
+        "drop_stats": {
+          "beta": 0.07116,
+          "se_cl": 0.05179,
+          "p_cl": 0.1694
+        }
+      },
+      "lodo_by_site": {
+        "drop_boardgames": {
+          "beta": 0.09944,
+          "se_cl": 0.04626,
+          "p_cl": 0.0316
+        },
+        "drop_chess": {
+          "beta": 0.08117,
+          "se_cl": 0.04856,
+          "p_cl": 0.0946
+        },
+        "drop_cooking": {
+          "beta": 0.08776,
+          "se_cl": 0.04898,
+          "p_cl": 0.0732
+        },
+        "drop_fitness": {
+          "beta": 0.06666,
+          "se_cl": 0.0423,
+          "p_cl": 0.1151
+        },
+        "drop_movies": {
+          "beta": 0.09402,
+          "se_cl": 0.0481,
+          "p_cl": 0.0506
+        },
+        "drop_music": {
+          "beta": 0.08887,
+          "se_cl": 0.04892,
+          "p_cl": 0.0693
+        },
+        "drop_pets": {
+          "beta": 0.07515,
+          "se_cl": 0.04692,
+          "p_cl": 0.1092
+        },
+        "drop_rpg": {
+          "beta": 0.09355,
+          "se_cl": 0.04821,
+          "p_cl": 0.0523
+        },
+        "drop_scifi": {
+          "beta": 0.08983,
+          "se_cl": 0.04883,
+          "p_cl": 0.0658
+        },
+        "drop_woodworking": {
+          "beta": 0.08837,
+          "se_cl": 0.04895,
+          "p_cl": 0.071
+        }
+      }
+    },
+    "log_q_total": {
+      "loto_range": [
+        0.0942,
+        0.20972
+      ],
+      "lodo_range": [
+        0.11861,
+        0.17951
+      ],
+      "loto_by_site": {
+        "drop_chemistry": {
+          "beta": 0.19505,
+          "se_cl": 0.12625,
+          "p_cl": 0.1224
+        },
+        "drop_cs": {
+          "beta": 0.20972,
+          "se_cl": 0.1147,
+          "p_cl": 0.0675
+        },
+        "drop_physics": {
+          "beta": 0.0942,
+          "se_cl": 0.11516,
+          "p_cl": 0.4134
+        },
+        "drop_stats": {
+          "beta": 0.1079,
+          "se_cl": 0.12593,
+          "p_cl": 0.3916
+        }
+      },
+      "lodo_by_site": {
+        "drop_boardgames": {
+          "beta": 0.13484,
+          "se_cl": 0.11703,
+          "p_cl": 0.2493
+        },
+        "drop_chess": {
+          "beta": 0.17917,
+          "se_cl": 0.11387,
+          "p_cl": 0.1156
+        },
+        "drop_cooking": {
+          "beta": 0.15792,
+          "se_cl": 0.11866,
+          "p_cl": 0.1832
+        },
+        "drop_fitness": {
+          "beta": 0.16959,
+          "se_cl": 0.1168,
+          "p_cl": 0.1465
+        },
+        "drop_movies": {
+          "beta": 0.13275,
+          "se_cl": 0.11653,
+          "p_cl": 0.2546
+        },
+        "drop_music": {
+          "beta": 0.15349,
+          "se_cl": 0.11889,
+          "p_cl": 0.1967
+        },
+        "drop_pets": {
+          "beta": 0.13003,
+          "se_cl": 0.11579,
+          "p_cl": 0.2614
+        },
+        "drop_rpg": {
+          "beta": 0.11861,
+          "se_cl": 0.1115,
+          "p_cl": 0.2874
+        },
+        "drop_scifi": {
+          "beta": 0.17951,
+          "se_cl": 0.11374,
+          "p_cl": 0.1145
+        },
+        "drop_woodworking": {
+          "beta": 0.16125,
+          "se_cl": 0.11832,
+          "p_cl": 0.1729
+        }
+      }
+    },
+    "got_ans_14d_rate": {
+      "loto_range": [
+        -0.03619,
+        -0.01119
+      ],
+      "lodo_range": [
+        -0.03206,
+        -0.01608
+      ],
+      "loto_by_site": {
+        "drop_chemistry": {
+          "beta": -0.03619,
+          "se_cl": 0.02006,
+          "p_cl": 0.0711
+        },
+        "drop_cs": {
+          "beta": -0.02595,
+          "se_cl": 0.02743,
+          "p_cl": 0.3443
+        },
+        "drop_physics": {
+          "beta": -0.01438,
+          "se_cl": 0.02601,
+          "p_cl": 0.5802
+        },
+        "drop_stats": {
+          "beta": -0.01119,
+          "se_cl": 0.02381,
+          "p_cl": 0.6385
+        }
+      },
+      "lodo_by_site": {
+        "drop_boardgames": {
+          "beta": -0.0193,
+          "se_cl": 0.02421,
+          "p_cl": 0.4254
+        },
+        "drop_chess": {
+          "beta": -0.02707,
+          "se_cl": 0.02357,
+          "p_cl": 0.2509
+        },
+        "drop_cooking": {
+          "beta": -0.02237,
+          "se_cl": 0.02443,
+          "p_cl": 0.3597
+        },
+        "drop_fitness": {
+          "beta": -0.02006,
+          "se_cl": 0.02432,
+          "p_cl": 0.4094
+        },
+        "drop_movies": {
+          "beta": -0.01656,
+          "se_cl": 0.0235,
+          "p_cl": 0.4808
+        },
+        "drop_music": {
+          "beta": -0.02108,
+          "se_cl": 0.02441,
+          "p_cl": 0.3878
+        },
+        "drop_pets": {
+          "beta": -0.03206,
+          "se_cl": 0.0209,
+          "p_cl": 0.125
+        },
+        "drop_rpg": {
+          "beta": -0.01608,
+          "se_cl": 0.02332,
+          "p_cl": 0.4905
+        },
+        "drop_scifi": {
+          "beta": -0.02313,
+          "se_cl": 0.02439,
+          "p_cl": 0.3428
+        },
+        "drop_woodworking": {
+          "beta": -0.02154,
+          "se_cl": 0.02443,
+          "p_cl": 0.3779
+        }
+      }
+    },
+    "core_expert_retention_90d": {
+      "loto_range": [
+        0.00219,
+        0.02108
+      ],
+      "lodo_range": [
+        -0.00207,
+        0.01988
+      ],
+      "loto_by_site": {
+        "drop_chemistry": {
+          "beta": 0.00358,
+          "se_cl": 0.02513,
+          "p_cl": 0.8867
+        },
+        "drop_cs": {
+          "beta": 0.02108,
+          "se_cl": 0.02176,
+          "p_cl": 0.3327
+        },
+        "drop_physics": {
+          "beta": 0.01289,
+          "se_cl": 0.02629,
+          "p_cl": 0.624
+        },
+        "drop_stats": {
+          "beta": 0.00219,
+          "se_cl": 0.02438,
+          "p_cl": 0.9283
+        }
+      },
+      "lodo_by_site": {
+        "drop_boardgames": {
+          "beta": 0.01089,
+          "se_cl": 0.02551,
+          "p_cl": 0.6695
+        },
+        "drop_chess": {
+          "beta": 0.00963,
+          "se_cl": 0.02553,
+          "p_cl": 0.706
+        },
+        "drop_cooking": {
+          "beta": 0.00839,
+          "se_cl": 0.02546,
+          "p_cl": 0.7417
+        },
+        "drop_fitness": {
+          "beta": 0.01844,
+          "se_cl": 0.02321,
+          "p_cl": 0.4269
+        },
+        "drop_movies": {
+          "beta": 0.00986,
+          "se_cl": 0.02553,
+          "p_cl": 0.6994
+        },
+        "drop_music": {
+          "beta": 0.00818,
+          "se_cl": 0.02544,
+          "p_cl": 0.7477
+        },
+        "drop_pets": {
+          "beta": -0.00207,
+          "se_cl": 0.02064,
+          "p_cl": 0.9201
+        },
+        "drop_rpg": {
+          "beta": 0.00702,
+          "se_cl": 0.02527,
+          "p_cl": 0.7811
+        },
+        "drop_scifi": {
+          "beta": 0.00913,
+          "se_cl": 0.02552,
+          "p_cl": 0.7204
+        },
+        "drop_woodworking": {
+          "beta": 0.01988,
+          "se_cl": 0.02229,
+          "p_cl": 0.3725
+        }
+      }
+    }
+  },
+  "elapsed_sec": 9.45
+}

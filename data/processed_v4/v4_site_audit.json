@@ -1,0 +1,46 @@
+[
+  {
+    "site": "biology",
+    "group": "treated_stem",
+    "total_questions_full_history_capped_20240331": 28798,
+    "total_answers_full_history_capped_20240331": 32296,
+    "null_owner_question_share": 0.0254,
+    "panel_questions_2018_202402": 11139,
+    "min_dt": "2011-05-26T12:55:00",
+    "max_dt_raw_archive": "2024-03-31T21:20:53",
+    "elapsed_sec": 8.17
+  },
+  {
+    "site": "astronomy",
+    "group": "treated_stem",
+    "total_questions_full_history_capped_20240331": 14653,
+    "total_answers_full_history_capped_20240331": 20328,
+    "null_owner_question_share": 0.0337,
+    "panel_questions_2018_202402": 9259,
+    "min_dt": "2013-09-24T18:51:54",
+    "max_dt_raw_archive": "2024-03-31T22:02:17",
+    "elapsed_sec": 6.29
+  },
+  {
+    "site": "electronics",
+    "group": "treated_stem",
+    "total_questions_full_history_capped_20240331": 199373,
+    "total_answers_full_history_capped_20240331": 329505,
+    "null_owner_question_share": 0.0187,
+    "panel_questions_2018_202402": 108957,
+    "min_dt": "2009-08-05T07:51:10",
+    "max_dt_raw_archive": "2024-03-31T23:59:19",
+    "elapsed_sec": 44.32
+  },
+  {
+    "site": "math",
+    "group": "treated_stem",
+    "total_questions_full_history_capped_20240331": 1641406,
+    "total_answers_full_history_capped_20240331": 2146413,
+    "null_owner_question_share": 0.046,
+    "panel_questions_2018_202402": 777050,
+    "min_dt": "2010-03-27T14:33:20",
+    "max_dt_raw_archive": "2024-03-31T23:52:29",
+    "elapsed_sec": 282.78
+  }
+]

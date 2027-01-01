@@ -1,0 +1,105 @@
+{
+  "file_count": 23,
+  "files": {
+    "configs/sites.json": {
+      "bytes": 760,
+      "sha256": "269a30b0351137f94f776a0f8342dc60d0b49229758f09961f9a7b2d8ac3b5fc"
+    },
+    "data/raw/academia.stackexchange.com.7z": {
+      "bytes": 198564136,
+      "sha256": "5113eb82928523f259cde2ace39c43ce34655b9eb2d765dddaae8477007ec06a"
+    },
+    "data/raw/boardgames.stackexchange.com.7z": {
+      "bytes": 44504376,
+      "sha256": "fb23d9094672d6c3f1dc438c34d7d0ec74e95318df0f478219e403e9b5f81479"
+    },
+    "data/raw/chemistry.stackexchange.com.7z": {
+      "bytes": 126167549,
+      "sha256": "46c0d3e9d7f507dfaa987532f96f8b829b10e34e3bdeef44ad0fa7388259f7d8"
+    },
+    "data/raw/chess.stackexchange.com.7z": {
+      "bytes": 35733829,
+      "sha256": "235f8ae4a9ca1829a1354e2b7a229471425ddb1df1fdc218a3129a74b25ab6cf"
+    },
+    "data/raw/cooking.stackexchange.com.7z": {
+      "bytes": 87555311,
+      "sha256": "de98b85f9807a23dfc8c91006f8b59b2149089e94ea9d54676d215ea156a9ac6"
+    },
+    "data/raw/cs.stackexchange.com.7z": {
+      "bytes": 130990559,
+      "sha256": "38fa0fead7a9708f09f4e10fe9f1f640e3be0fddcdf1968a3b1b6d72c7a7cc71"
+    },
+    "data/raw/cseducators.stackexchange.com.7z": {
+      "bytes": 10667427,
+      "sha256": "9d178bdf12ce25957b6ef17bef6ee21caab5ca906afc00108ff2bb84b2d2620b"
+    },
+    "data/raw/download_receipt.json": {
+      "bytes": 3171,
+      "sha256": "9160b80f86cf830dd59aee34f475ad893a39e5f4b31c731ae3e0f13cc9704ef8"
+    },
+    "data/raw/fitness.stackexchange.com.7z": {
+      "bytes": 34959036,
+      "sha256": "5fe08b64b0fbdc917aa66217af5d162270a59159eccd2fff8bc287674d4f52a7"
+    },
+    "data/raw/matheducators.stackexchange.com.7z": {
+      "bytes": 26139844,
+      "sha256": "8da14d0738c22d69627117753e9b21436f9e8f819654260894c239c63974e7af"
+    },
+    "data/raw/movies.stackexchange.com.7z": {
+      "bytes": 85008557,
+      "sha256": "6dc79d53d3dbaa7b08ebfc3e2cc664c5d0ec8248282a9c5913c67f429feecb3f"
+    },
+    "data/raw/music.stackexchange.com.7z": {
+      "bytes": 106858896,
+      "sha256": "3c2ac909c108f5580aad724ce4e8170fc8e5a547e8cfc84850d9c235dc5adcf4"
+    },
+    "data/raw/pets.stackexchange.com.7z": {
+      "bytes": 27410072,
+      "sha256": "5fb7c41000f0c629a15b9cd940c16bf3c63ec45443c574abe06b2d3502ac38df"
+    },
+    "data/raw/physics.stackexchange.com.7z": {
+      "bytes": 729272818,
+      "sha256": "62cd9b4c8567bb5b5f8e1796afa50d0838c3a5936a2c97c459fcec097133f6aa"
+    },
+    "data/raw/rpg.stackexchange.com.7z": {
+      "bytes": 282421419,
+      "sha256": "bcd058e2452181c0f449fc6ae90b69ff2ba1526bef56998302ae197359ebde82"
+    },
+    "data/raw/scifi.stackexchange.com.7z": {
+      "bytes": 338096971,
+      "sha256": "1b145173904af28727652fb55d1157e6c7e6e8eada94635548b45c9a4ec5ff8d"
+    },
+    "data/raw/stats.stackexchange.com.7z": {
+      "bytes": 596572001,
+      "sha256": "09e73827b20d9161ee3ff3d898dffe0cd9f12c9b79ceaa5d5fea50480ba5c2de"
+    },
+    "data/raw/woodworking.stackexchange.com.7z": {
+      "bytes": 15364781,
+      "sha256": "14a655feae269acb38e3dbf19054a33e6eb5818374874c2886a50d53b104f7e6"
+    },
+    "data/splits/ppi_gold_sample_blinded.csv": {
+      "bytes": 329058,
+      "sha256": "1202df54b32dee5bb80434dcb991392e32bfb534c85a9ca3a71511f72cd1b5ab"
+    },
+    "data/splits/ppi_key_sealed.parquet": {
+      "bytes": 212402,
+      "sha256": "d459b4f5bc84003e47e617d0347017f5c34ecafa0c04fac8ba3c18b7b6d7dade"
+    },
+    "eval/causal_benchmark_eval.py": {
+      "bytes": 27568,
+      "sha256": "079f80e2c54c35fe0df62fcef2632b2a3dbde706cf5b435104865e6bb2d5c350"
+    },
+    "eval/verify_manifest.py": {
+      "bytes": 3896,
+      "sha256": "4e2c6b605f0a334a447e4de801b58611083506f3944ad699df330b11cc55f943"
+    }
+  },
+  "generated_utc": "2026-12-08T13:38:00.056469+00:00",
+  "protected_roots": [
+    "configs/sites.json",
+    "data/raw",
+    "data/splits",
+    "eval"
+  ],
+  "schema_version": 1
+}

@@ -1,0 +1,60 @@
+{
+  "experiment": "exp09b_hash_novelty_ablation_and_recal",
+  "stem_novelty_ablation": {
+    "zero_oov_hash_novelty": {
+      "val_pre": {
+        "auc_base": 0.62775,
+        "auc_plus": 0.63007,
+        "delta_auc": 0.00232,
+        "se": 0.00087,
+        "p_value": 0.0073
+      },
+      "test_post": {
+        "auc_base": 0.6227,
+        "auc_plus": 0.6255,
+        "delta_auc": 0.0028,
+        "se": 0.00079,
+        "p_value": 0.0004
+      }
+    },
+    "frozen_tfidf_novelty": {
+      "val_pre": {
+        "auc_base": 0.62775,
+        "auc_plus": 0.63545,
+        "delta_auc": 0.00771,
+        "se": 0.00114,
+        "p_value": 0.0
+      },
+      "test_post": {
+        "auc_base": 0.6227,
+        "auc_plus": 0.63331,
+        "delta_auc": 0.01061,
+        "se": 0.00104,
+        "p_value": 0.0
+      }
+    }
+  },
+  "ece_drift_did_hash_model": {
+    "stem_ece_pre": 0.02762,
+    "stem_ece_post": 0.10617,
+    "stem_delta_ece": 0.07855,
+    "ctrl_ece_pre": 0.02462,
+    "ctrl_ece_post": 0.05559,
+    "ctrl_delta_ece": 0.03097,
+    "did_delta_ece": 0.04758,
+    "se_did_ece": 0.00579,
+    "p_did_ece": 2.220446049250313e-16
+  },
+  "stem_recalibration_2023_03_to_2024_02": {
+    "n_cal_q1": 8902,
+    "n_eval_later": 35328,
+    "raw_ece": 0.12106,
+    "raw_brier": 0.24918,
+    "prior_shift_ece": 0.0767,
+    "prior_shift_brier": 0.24032,
+    "platt_ece": 0.07458,
+    "platt_brier": 0.24033,
+    "ece_reduction_pct_platt": 38.39
+  },
+  "elapsed_sec": 21.25
+}

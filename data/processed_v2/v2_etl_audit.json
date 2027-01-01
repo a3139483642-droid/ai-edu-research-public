@@ -1,0 +1,178 @@
+{
+  "total_elapsed_sec": 465.76,
+  "n_monthly_rows": 1258,
+  "n_within_answerers": 2698,
+  "n_questions_panel": 415829,
+  "sites": [
+    {
+      "site": "cs",
+      "group": "treated_stem",
+      "n_questions_panel": 25547,
+      "n_answers_panel": 27910,
+      "n_core_experts_pre": 414,
+      "core_expert_pre_thresh": 5.0,
+      "n_within_answerers": 117,
+      "elapsed_sec": 24.27
+    },
+    {
+      "site": "chemistry",
+      "group": "treated_stem",
+      "n_questions_panel": 21928,
+      "n_answers_panel": 24100,
+      "n_core_experts_pre": 319,
+      "core_expert_pre_thresh": 6.0,
+      "n_within_answerers": 65,
+      "elapsed_sec": 23.58
+    },
+    {
+      "site": "stats",
+      "group": "treated_stem",
+      "n_questions_panel": 109698,
+      "n_answers_panel": 97832,
+      "n_core_experts_pre": 1369,
+      "core_expert_pre_thresh": 6.0,
+      "n_within_answerers": 375,
+      "elapsed_sec": 87.67
+    },
+    {
+      "site": "physics",
+      "group": "treated_stem",
+      "n_questions_panel": 127226,
+      "n_answers_panel": 179272,
+      "n_core_experts_pre": 1653,
+      "core_expert_pre_thresh": 9.0,
+      "n_within_answerers": 732,
+      "elapsed_sec": 93.49
+    },
+    {
+      "site": "cooking",
+      "group": "control_indoor_noncode",
+      "n_questions_panel": 9149,
+      "n_answers_panel": 18877,
+      "n_core_experts_pre": 340,
+      "core_expert_pre_thresh": 5.0,
+      "n_within_answerers": 79,
+      "elapsed_sec": 15.94
+    },
+    {
+      "site": "boardgames",
+      "group": "control_indoor_noncode",
+      "n_questions_panel": 5124,
+      "n_answers_panel": 8369,
+      "n_core_experts_pre": 143,
+      "core_expert_pre_thresh": 6.0,
+      "n_within_answerers": 56,
+      "elapsed_sec": 9.76
+    },
+    {
+      "site": "woodworking",
+      "group": "control_indoor_noncode",
+      "n_questions_panel": 2190,
+      "n_answers_panel": 3170,
+      "n_core_experts_pre": 64,
+      "core_expert_pre_thresh": 5.0,
+      "n_within_answerers": 16,
+      "elapsed_sec": 3.87
+    },
+    {
+      "site": "music",
+      "group": "control_indoor_noncode",
+      "n_questions_panel": 14353,
+      "n_answers_panel": 35614,
+      "n_core_experts_pre": 440,
+      "core_expert_pre_thresh": 5.0,
+      "n_within_answerers": 127,
+      "elapsed_sec": 20.78
+    },
+    {
+      "site": "rpg",
+      "group": "control_indoor_noncode",
+      "n_questions_panel": 24566,
+      "n_answers_panel": 51390,
+      "n_core_experts_pre": 610,
+      "core_expert_pre_thresh": 9.0,
+      "n_within_answerers": 232,
+      "elapsed_sec": 54.68
+    },
+    {
+      "site": "movies",
+      "group": "control_indoor_noncode",
+      "n_questions_panel": 8577,
+      "n_answers_panel": 13526,
+      "n_core_experts_pre": 308,
+      "core_expert_pre_thresh": 5.0,
+      "n_within_answerers": 76,
+      "elapsed_sec": 16.57
+    },
+    {
+      "site": "scifi",
+      "group": "control_indoor_noncode",
+      "n_questions_panel": 30298,
+      "n_answers_panel": 46111,
+      "n_core_experts_pre": 803,
+      "core_expert_pre_thresh": 5.0,
+      "n_within_answerers": 281,
+      "elapsed_sec": 42.28
+    },
+    {
+      "site": "chess",
+      "group": "control_indoor_noncode",
+      "n_questions_panel": 5067,
+      "n_answers_panel": 11520,
+      "n_core_experts_pre": 196,
+      "core_expert_pre_thresh": 6.0,
+      "n_within_answerers": 70,
+      "elapsed_sec": 8.89
+    },
+    {
+      "site": "fitness",
+      "group": "control_indoor_noncode",
+      "n_questions_panel": 2986,
+      "n_answers_panel": 4443,
+      "n_core_experts_pre": 101,
+      "core_expert_pre_thresh": 5.0,
+      "n_within_answerers": 16,
+      "elapsed_sec": 7.57
+    },
+    {
+      "site": "pets",
+      "group": "control_indoor_noncode",
+      "n_questions_panel": 3918,
+      "n_answers_panel": 5356,
+      "n_core_experts_pre": 117,
+      "core_expert_pre_thresh": 5.0,
+      "n_within_answerers": 19,
+      "elapsed_sec": 6.51
+    },
+    {
+      "site": "academia",
+      "group": "companion_educator_academia",
+      "n_questions_panel": 22629,
+      "n_answers_panel": 53089,
+      "n_core_experts_pre": 684,
+      "core_expert_pre_thresh": 7.0,
+      "n_within_answerers": 342,
+      "elapsed_sec": 36.26
+    },
+    {
+      "site": "cseducators",
+      "group": "companion_educator_academia",
+      "n_questions_panel": 750,
+      "n_answers_panel": 2559,
+      "n_core_experts_pre": 71,
+      "core_expert_pre_thresh": 5.0,
+      "n_within_answerers": 20,
+      "elapsed_sec": 2.72
+    },
+    {
+      "site": "matheducators",
+      "group": "companion_educator_academia",
+      "n_questions_panel": 1823,
+      "n_answers_panel": 6063,
+      "n_core_experts_pre": 150,
+      "core_expert_pre_thresh": 5.0,
+      "n_within_answerers": 75,
+      "elapsed_sec": 6.51
+    }
+  ]
+}

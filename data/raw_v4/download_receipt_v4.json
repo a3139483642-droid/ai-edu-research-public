@@ -1,0 +1,26 @@
+[
+  {
+    "site": "biology",
+    "file": "biology.stackexchange.com.7z",
+    "bytes": 82571431,
+    "sha256": "8a7e01f9e6e274843f388e38430e804f13ffed1112c15c98130e84b79a71f47c"
+  },
+  {
+    "site": "astronomy",
+    "file": "astronomy.stackexchange.com.7z",
+    "bytes": 51377534,
+    "sha256": "73cabac977b1c361b3b9570787c4a10431edf5805171799467b07624d019e32b"
+  },
+  {
+    "site": "electronics",
+    "file": "electronics.stackexchange.com.7z",
+    "bytes": 637518528,
+    "sha256": "8cc0c032c3b9b97a14c3dc62c24f23b05591dd807f246b4580ba3e725cf102df"
+  },
+  {
+    "site": "math",
+    "file": "math.stackexchange.com.7z",
+    "bytes": 3629699855,
+    "sha256": "77b974d2ae31c8d26b965a14c10fee97dbe238851f57e04a69fd785bde61721f"
+  }
+]

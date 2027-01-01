@@ -1,0 +1,389 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{booktabs}
+
+% Clean academic palette (Slate Navy + Royal Blue + Warm Amber)
+\definecolor{primary}{HTML}{1E3A5F}
+\definecolor{accent}{HTML}{2563EB}
+\definecolor{highlight}{HTML}{B45309}
+\definecolor{muted}{HTML}{475569}
+\definecolor{softbg}{HTML}{F8FAFC}
+\definecolor{rulecol}{HTML}{CBD5E1}
+
+\usetheme{default}
+\usecolortheme{default}
+
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{normal text}{fg=black}
+\setbeamercolor{title}{fg=primary}
+\setbeamercolor{subtitle}{fg=muted}
+\setbeamercolor{frametitle}{fg=primary}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{itemize item}{fg=accent}
+\setbeamercolor{itemize subitem}{fg=primary}
+\setbeamercolor{block title}{bg=primary,fg=white}
+\setbeamercolor{block body}{bg=softbg,fg=black}
+
+\setbeamerfont{title}{size=\LARGE,series=\bfseries}
+\setbeamerfont{subtitle}{size=\large}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamerfont{itemize/enumerate body}{size=\small}
+\setbeamerfont{itemize/enumerate subbody}{size=\footnotesize}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{frametitle}{%
+  \vspace{0.22em}%
+  \insertframetitle%
+  \par\vspace{0.14em}%
+  {\color{rulecol}\hrule height 0.6pt}%
+  \vspace{-0.3em}%
+}
+\setbeamertemplate{footline}{%
+  \leavevmode%
+  \hbox{%
+    \begin{beamercolorbox}[wd=.78\paperwidth,ht=2.2ex,dp=1.0ex,leftskip=1.0em]{author in head/foot}%
+      \tiny\color{muted}Floor-Filtered Elaboration and Operational Calibration Drift (2018--2026)%
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.22\paperwidth,ht=2.2ex,dp=1.0ex,rightskip=1.0em]{date in head/foot}%
+      \hfill\scriptsize\color{muted}\insertframenumber\,/\,\inserttotalframenumber%
+    \end{beamercolorbox}%
+  }%
+}
+
+\graphicspath{{figures/}}
+
+\title{Floor-Filtered Elaboration and Operational Calibration Drift}
+\subtitle{Multi-Platform Evidence from Public STEM Q\&A Communities (2018--2026)}
+\author{Anonymous Author(s)}
+\institute{Submitted for Blind Peer Review}
+\date{Conference Oral Presentation (15 min)}
+
+\begin{document}
+
+% =========================================================================
+% Slide 1: Title
+% =========================================================================
+\begin{frame}[plain]
+\vspace{0.9cm}
+\begin{center}
+  {\usebeamerfont{title}\color{primary}Floor-Filtered Elaboration and Operational Calibration Drift}\\[0.55em]
+  {\usebeamerfont{subtitle}\color{muted}Multi-Platform Evidence from Public STEM Q\&A Communities (2018--2026)}\\[0.95cm]
+  {\color{accent}\rule{0.35\textwidth}{1.2pt}}\\[0.85cm]
+  {\normalsize\textbf{Anonymous Author(s)}}\\[0.25em]
+  {\small\color{muted}Submitted for Blind Peer Review}\\[0.75cm]
+  {\footnotesize\color{muted}17 Frozen Archives ($2008$--$2024$) $\cdot$ Isolated $G=18$ Expansion ($1.30$M Posts) $\cdot$ Live API ($2023$--$2026$)}
+\end{center}
+\note{Wait for session chair introduction. Briefly state the title and scope: an eight-year multi-platform empirical and operational audit of public STEM Q\&A communities in the generative AI era. Timing: 20 seconds.}
+\end{frame}
+
+% =========================================================================
+% Slide 2: Motivation & Hook
+% =========================================================================
+\begin{frame}{Beyond Stack Overflow: What Really Shifted in STEM Q\&A?}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.53\textwidth}
+    {\normalsize\textbf{\color{primary}The Popular Narrative}}
+    \begin{itemize}
+      \setlength{\itemsep}{0.35em}
+      \item Stack Overflow dropped $\sim$\textbf{25\%} right after ChatGPT
+      \item Controlled math RCT: unfettered GPT lifts practice \textbf{+48\%} but cuts exam scores \textbf{-17\%}
+      \item Fear: sudden STEM collapse \& expert exodus
+    \end{itemize}
+    \vspace{0.55em}
+    {\normalsize\textbf{\color{primary}Our Four Falsifiable Questions}}
+    \begin{itemize}
+      \setlength{\itemsep}{0.30em}
+      \item \textbf{Demand:} Fewer questions, or \emph{filtered} questions?
+      \item \textbf{Supply:} Did veteran STEM experts leave?
+      \item \textbf{Methods:} What survives pre-AI aging placebos?
+      \item \textbf{Operations:} Do deployed triage models break?
+    \end{itemize}
+  \end{column}
+  \begin{column}{0.43\textwidth}
+    \begin{block}{Core Preview}
+      \begin{itemize}
+        \setlength{\itemsep}{0.45em}
+        \item \textbf{No Wave-1 collapse} in volume or expert retention
+        \item \textbf{Floor-filtered prose elaboration} (pure-prose $Q_{25}$ $p_{\text{RI}}=0.0086$)
+        \item \textbf{Pre-AI placebos} refute naive user aging \& OOV novelty
+        \item \textbf{Delay-aware recalibration} beats full retraining across 8/8 STEM sites (\texttt{M4})
+      \end{itemize}
+    \end{block}
+  \end{column}
+\end{columns}
+\note{Start with the contrast: everyone saw Stack Overflow drop 25 percent after ChatGPT, and controlled studies showed AI can act as a learning crutch. Yet Stack Overflow is professional coding. We ask what actually happened across public STEM Q\&A communities---demand, supply, governance, and deployed triage ML---and subject every candidate effect to strict pre-AI falsification. Transition: First, let me show how we avoided four classic observational traps in our data design. Timing: 55 seconds.}
+\end{frame}
+
+% =========================================================================
+% Slide 3: Zero-Leakage Data & Design
+% =========================================================================
+\begin{frame}{Zero-Leakage Multi-Platform Benchmark (2008--2026)}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.49\textwidth}
+    {\normalsize\textbf{\color{primary}Three-Layer Corpus Architecture}}
+    \begin{itemize}
+      \setlength{\itemsep}{0.45em}
+      \item \textbf{Frozen Core ($G=14$ + 3 companion):} 17 Archive.org dumps (\texttt{MANIFEST.sha256}, 23 files)
+      \item \textbf{836,235} full-history questions; \textbf{589,201} answers; \textbf{284,399} primary STEM + \textbf{106,228} indoor controls
+      \item \textbf{Isolated Expansion ($G=18$):} adds \texttt{math}, \texttt{electronics}, \texttt{biology}, \texttt{astronomy} $\to$ \textbf{1,297,032} posts
+      \item \textbf{Stitched 2018--2026 Panel ($G=14$ + 3):} all 17 sites via API v2.3 ($1{,}498$ main site-months) + 1,000 recent bodies
+    \end{itemize}
+  \end{column}
+  \begin{column}{0.47\textwidth}
+    {\normalsize\textbf{\color{primary}Four Built-In Anti-Bias Guards}}
+    \begin{enumerate}
+      \setlength{\itemsep}{0.45em}
+      \item \textbf{Zero Look-Ahead:} true first-ever post from inception (never 2024 reputation snapshot)
+      \item \textbf{Zero Right-Censoring:} Volume/answer panel ends \texttt{2024-02-29}; 90d retention ends \texttt{2023-12-31}
+      \item \textbf{Indoor Non-Code Controls:} 10 year-round sites avoid outdoor inverse seasonality
+      \item \textbf{Small-Cluster Inference:} exact Fisher RI, Webb-6 WCB ($B=4{,}999$), \& strike controls
+    \end{enumerate}
+  \end{column}
+\end{columns}
+\note{Before showing results, four design guards matter. We scan all 836,000 historical questions from site inception so returning veterans are never mislabeled as novices. We lock 23 raw and evaluation files with SHA-256, pair STEM against 10 year-round indoor non-code controls to avoid summer-peak outdoor bias, and later add four more STEM sites in an isolated directory to reach 1.30 million posts across 18 sites. Transition: Let us start with Wave 1 volume. Timing: 55 seconds.}
+\end{frame}
+
+% =========================================================================
+% Slide 4: Wave 1 Volume Nulls (Fig 1)
+% =========================================================================
+\begin{frame}{Wave 1 (2022--2024): No Differential Volume Collapse}
+\centering
+\includegraphics[width=0.93\textwidth,height=0.61\textheight,keepaspectratio]{fig1_volume_trajectories.pdf}
+\vspace{0.18em}
+\begin{itemize}
+  \setlength{\itemsep}{0.15em}
+  \item Raw STEM posting fell \textbf{-35\% to -40\%}, mirroring the 10-site indoor control trend
+  \item \textbf{Unanimous Wave-1 nulls ($G=14$):} Volume ($p_{\text{RI}}=0.202$), 14d Answer Rate ($0.384$), Novice 90d Retention ($0.795$), Gini ($0.586$), Max $k$-Core ($p_{\text{cl}}=0.605$)
+\end{itemize}
+\note{Figure 1 plots normalized monthly posting volume across STEM and our 10 indoor control sites. Yes, raw STEM volume drops roughly 35 to 40 percent after November 2022, but indoor hobby communities experienced a comparable secular decline across 2018 to 2024. Across TWFE, exact Fisher randomization, Webb-6 wild cluster bootstrap, and corrected Algorithm-4 SDID, aggregate volume, 14-day answer rate, 90-day novice retention, and network topology are unanimous nulls. Transition: If aggregate volume did not differentially collapse, what did change? Timing: 50 seconds.}
+\end{frame}
+
+% =========================================================================
+% Slide 5: Floor-Filtered Elaboration (Fig 2)
+% =========================================================================
+\begin{frame}{What Changed Instead: Lower-Tail Word Elaboration}
+\centering
+\includegraphics[width=0.93\textwidth,height=0.61\textheight,keepaspectratio]{fig2_event_studies_2x2.pdf}
+\vspace{0.18em}
+\begin{itemize}
+  \setlength{\itemsep}{0.15em}
+  \item Flat deseasonalized pre-trends (\textbf{$p=0.916$}); sustained post-shock ATT \textbf{+0.0805}
+  \item $G=14$ elaboration peaks at lower tail: \textbf{$Q_{25}=+0.0957$} ($p_{\text{WCB}}=0.030$, 2s $p_{\text{RI}}=0.077$); Top-100 Tag-FE \textbf{+0.0852} ($p_{\text{WCB}}=0.021$; placebos $p_{\text{WCB}}\ge 0.586$)
+\end{itemize}
+\note{Look at Panel B of the deseasonalized event study: pre-trends are completely flat with p equals 0.916, followed by a sustained upward step after ChatGPT, whereas volume, novice count, and Gini stay centered near zero. Under strict small-cluster inference at G equals 14, aggregate composite complexity is borderline at p_RI equals 0.098, while pure word elaboration peaks at the 25th percentile (+0.0957, Webb-6 p equals 0.030) and survives within Top-100 tags with clean pre-AI placebos. Transition: Was that borderline 0.077 randomization p-value a fragile effect, or simply an N1=4 power ceiling? Timing: 55 seconds.}
+\end{frame}
+
+% =========================================================================
+% Slide 6: Expanded G=18 Panel (Fig 11)
+% =========================================================================
+\begin{frame}{Breaking the $N_1=4$ Power Ceiling ($G=14 \to G=18$, 1.30M Posts)}
+\centering
+\includegraphics[width=0.95\textwidth,height=0.60\textheight,keepaspectratio]{fig11_v4_expanded_panel_power.pdf}
+\vspace{0.18em}
+\begin{itemize}
+  \setlength{\itemsep}{0.15em}
+  \item Adding 4 STEM sites clears \textbf{both} Webb-6 \& exact $\binom{18}{8}=43{,}758$ RI: Mean $\ln W$ \textbf{+0.0869} ($p_{\text{RI}}=0.020$), $Q_{25}$ \textbf{+0.0976} ($p_{\text{RI}}=0.022$), Comp.\ \textbf{+0.1062} ($p_{\text{RI}}=0.023$)
+  \item \textbf{Equal-site Tag-FE:} \textbf{+0.0905} ($p_{\text{RI}}=0.0062$; placebos $\ge 0.200$); holds without \texttt{stats} ($0.012$) or \texttt{math} ($0.015$); Volume/Ans/Ret stay null
+\end{itemize}
+\note{Without touching a single byte of our frozen benchmark, we stream-parsed four additional STEM sites---math, electronics, biology, and astronomy---expanding to 18 sites and 1.30 million posts against the exact same 10 locked controls. Now all four equal-site elaboration outcomes clear both Webb-6 and exact 43,758-permutation Fisher randomization below 0.025, with flat G=18 event-study pre-trends and clean word-length placebos (p_RI 0.35--0.77). Equal-site Top-100 Tag-FE eliminates math's 65.3 percent post weight and passes across all five tiers down to p_RI equals 0.0062, while volume, answer rate, and retention stay null. Transition: Could longer questions simply be pasted code or LaTeX bloat? Timing: 1 minute.}
+\end{frame}
+
+% =========================================================================
+% Slide 7: Construct Validity (Pure Prose)
+% =========================================================================
+\begin{frame}{Construct Validity: Pure-Prose Elaboration, Not Code/LaTeX Bloat}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.54\textwidth}
+    \centering
+    \resizebox{\linewidth}{!}{%
+    \begin{tabular}{lrrr}
+      \toprule
+      \textbf{$G=18$ Outcome / Subset} & \textbf{Est.} & \textbf{$p_{\text{WCB}}$} & \textbf{$p_{\text{RI}}$} \\
+      \midrule
+      \texttt{has\_code} (all 1.30M) & $+0.39$\,pp & $0.556$ & $0.586$ \\
+      \texttt{has\_latex} (all 1.30M) & $-0.04$\,pp & $0.983$ & $0.981$ \\
+      \midrule
+      \textbf{Pure-Prose $Q_{25}\ln W$} & \textbf{+0.1147} & \textbf{0.0048} & \textbf{0.0086} \\
+      Pure-Prose $Q_{50}\ln W$ & $+0.1044$ & -- & \textbf{0.0094} \\
+      Pure-Prose Mean $\ln W$ & $+0.0977$ & \textbf{0.0042} & \textbf{0.0080} \\
+      Pure-Prose $Q_{90}\ln W$ & $+0.0708$ & -- & \textbf{0.0445} \\
+      \midrule
+      Code-Free Mean ($1.23$M) & $+0.1016$ & \textbf{0.0032} & \textbf{0.0064} \\
+      \texttt{Site$\times$Tag} FE (+6 ctrls) & $+0.0766$ & \textbf{0.0034} & \textbf{0.0169} \\
+      \bottomrule
+    \end{tabular}%
+    }
+  \end{column}
+  \begin{column}{0.43\textwidth}
+    {\normalsize\textbf{\color{primary}Key Findings}}
+    \begin{itemize}
+      \setlength{\itemsep}{0.50em}
+      \item \textbf{Zero code/LaTeX bloat:} both indicators are exact nulls across 18 sites
+      \item \textbf{Pure-prose floor ($N=431{,}140$):} $Q_{25} > Q_{50} > \text{Mean} > Q_{90}$; placebos null ($p_{\text{RI}}\ge 0.398$)
+      \item \textbf{78.0\% retained} in equal-site \texttt{Site$\times$Tag} FE after 6 covariates (incl.\ pre-AI trending \texttt{n\_tags})
+      \item Bounded as \emph{surface prose elaboration} pending human gold coding
+    \end{itemize}
+  \end{column}
+\end{columns}
+\note{Our construct-validity decomposition tests code and LaTeX directly across all 1.30 million posts. Neither code-block presence nor LaTeX presence shifted at all. Restricting strictly to the 431,140 pure-prose questions containing zero code and zero LaTeX produces an even sharper floor-filtered gradient: Q25 jumps +0.1147 with p_RI equals 0.0086, tapering monotonically to Q90. Controlling for six structural and intent covariates retains 78 percent of equal-site Tag-FE elaboration. Transition: Now let me show what our strictest pre-AI placebos refuted. Timing: 50 seconds.}
+\end{frame}
+
+% =========================================================================
+% Slide 8: Falsification Catches & Aging Placebos (Fig 8)
+% =========================================================================
+\begin{frame}{Falsification Catches: Separating AI Shocks from User Aging}
+\centering
+\includegraphics[width=0.96\textwidth,height=0.58\textheight,keepaspectratio]{fig8_v3_mechanism_quantiles_and_mediation.pdf}
+\vspace{0.15em}
+\begin{itemize}
+  \setlength{\itemsep}{0.15em}
+  \item \textbf{Pre-AI placebo catches:} Aging refutes user length ratchet ($+0.0857$ pre vs.\ $+0.0006$ post); User+YM FE shows $-5.30$\,pp pre-AI answer drift (vs.\ $-6.36$\,pp post); $G=18$ sym-15m Kitagawa fails ($p_{\text{RI}}=0.011$)
+  \item \textbf{Sign reversal:} Within-user homework exit flips $+0.27 \to -1.38$\,pp (sym-15m; \texttt{stats}-excl.\ $-1.94$\,pp, $p_{\text{WCB}}=0.009$; full-window 7 HW-tagged STEM sites $-1.52$\,pp, $p_{\text{WCB}}=0.048$)
+\end{itemize}
+\note{Falsification is where this study differs most from naive observational work. Symmetric 15-month pre-AI placebos caught three subtle traps: continuing STEM users already lengthened posts before ChatGPT, they already saw declining 14-day answer rates before ChatGPT (so the 89 percent mediation residual is reframed conservatively), and at G=18 symmetric Kitagawa cohort turnover had a pre-AI secular trend. By contrast, within-user homework-intent exit flips sign cleanly from +0.27 pp pre-AI to -1.38 pp post-AI in the symmetric 15-month window, strengthening to -1.94 pp without stats, and reaching -1.52 pp full-window across the seven homework-tagged STEM sites (while pooling tag-deprecated math dilutes full-window exit to -0.52 pp). Transition: Do all STEM disciplines behave alike? Timing: 1 minute.}
+\end{frame}
+
+% =========================================================================
+% Slide 9: Discipline Heterogeneity (Fig 4)
+% =========================================================================
+\begin{frame}{Discipline Divergence: Proof Fields vs.\ Coursework Pulses}
+\centering
+\includegraphics[width=0.95\textwidth,height=0.61\textheight,keepaspectratio]{fig4_discipline_heterogeneity.pdf}
+\vspace{0.15em}
+\begin{itemize}
+  \setlength{\itemsep}{0.15em}
+  \item \textbf{Complexity leaders:} \texttt{physics} ($+0.139$, CT $1/10$), \texttt{stats} ($+0.132$, $1/10$), \texttt{cs} ($+0.082$, $3/10$) vs.\ flat \texttt{chemistry} ($-0.008$)
+  \item \textbf{Strike-free Spring DDD:} \texttt{chemistry} ($-0.219$) \& \texttt{cs} ($-0.134$) drop ($p_{\text{cl}}\le 0.026$, $p_{\text{CT}}$ \& pooled null); \texttt{chem} shifts closures ($-4.45$\,pp) $\to$ downvotes ($+9.21$\,pp, CT $0/10$)
+\end{itemize}
+\note{Pooling disciplines hides major structural differences. Physics, statistics, and computer science led Wave 1 complexity gains, while chemistry stayed flat overall yet showed the steepest strike-free spring semester point estimate at -0.219 alongside CS at -0.134 (though exact Conley-Taber and pooled coursework-3 DDD are null). Exact Conley-Taber governance audits explain chemistry's outlier profile: it ranked 0 out of 10 most extreme, shifting from formal off-topic closures (-4.45 pp) toward community downvoting (+9.21 pp). Transition: What happened on the supply side across half a million answers? Timing: 50 seconds.}
+\end{frame}
+
+% =========================================================================
+% Slide 10: Supply Resilience & OOV Trap (Fig 6)
+% =========================================================================
+\begin{frame}{Supply Resilience \& The Frozen-TF-IDF OOV Novelty Trap}
+\centering
+\includegraphics[width=0.95\textwidth,height=0.60\textheight,keepaspectratio]{fig6_v2_supply_governance_and_oov_audit.pdf}
+\vspace{0.15em}
+\begin{itemize}
+  \setlength{\itemsep}{0.15em}
+  \item \textbf{Resilient experts (589,201 answers):} Veteran 90d retention ($+0.99$\,pp, $p_{\text{cl}}=0.674$, SDID $0.555$), latency ($p_{\text{cl}}=0.636$), \& answer downvotes ($-0.02$\,pp, $p_{\text{cl}}=0.964$) stay flat
+  \item \textbf{OOV trap:} Frozen \textbf{pre-Dec 2022} TF-IDF fabricates $+0.00585$ TWFE ($p_{\text{cl}}=0.007$) $\to$ zero-OOV \texttt{HashingVectorizer} flips TWFE to $-0.00383$ ($p_{\text{cl}}=0.233$) \& Tag-FE to \textbf{-0.00053} ($p=0.641$)
+\end{itemize}
+\note{Auditing all 589,201 panel answers refutes an expert exodus: veteran 90-day retention, first-answer latency, and answer downvotes remained flat, and explicit AI comment mentions spiked only during the May-to-August 2023 strike before returning to zero. Panel A highlights a critical NLP warning: fitting TF-IDF strictly on pre-December 2022 text fabricated a +0.00585 novelty TWFE surge simply because new post-2022 proper nouns in control sites dropped out of vocabulary. Switching to a zero-OOV HashingVectorizer flips TWFE to -0.00383 and drives topic- and length-controlled Tag-FE novelty precisely to zero (-0.00053, p=0.641), matching our null silver Bloom PPI++ check (p=0.506). Transition: Now let us turn to deployed triage models. Timing: 55 seconds.}
+\end{frame}
+
+% =========================================================================
+% Slide 11: Operational Calibration Drift (Fig 7)
+% =========================================================================
+\begin{frame}{Operational Audit: Calibration Drift Without Rank-Order Loss}
+\centering
+\includegraphics[width=0.94\textwidth,height=0.60\textheight,keepaspectratio]{fig7_v2_concept_drift_and_recalibration.pdf}
+\vspace{0.15em}
+\begin{itemize}
+  \setlength{\itemsep}{0.15em}
+  \item Chronological benchmark ($N=276{,}623$, 4 models): \texttt{answered\_14d} \textbf{ROC-AUC stays flat} (all $p>0.10$)
+  \item High-volume STEM base-rate drops drive \textbf{+4.76\,pp} pooled $\Delta\text{ECE}$ ($2.76\% \to 10.62\%$; equal-site $G=14$ $p_{\text{RI}}=0.152$, $G=18$ $+4.04$\,pp, 2s $p_{\text{RI}}=0.0538$)
+\end{itemize}
+\note{Across 276,623 questions and four model families trained strictly before ChatGPT, rank discrimination on 14-day answerability never degraded relative to controls. Instead, falling answer rates on high-volume physics (-8.3 pp) and statistics (-10.1 pp) drove a +4.76 pp pooled calibration error surge, pushing static STEM ECE from 2.76 to 10.62 percent. Reconciling pooled versus equal-site inference shows this is a question-weighted operational hazard, reaching +4.04 pp borderline across all 18 sites. Transition: How should platform engineers fix calibration under a 14-day label delay? Timing: 50 seconds.}
+\end{frame}
+
+% =========================================================================
+% Slide 12: Delay-Aware Online Recalibration (Fig 9)
+% =========================================================================
+\begin{frame}{Delay-Aware Online Recalibration \& Learner Fairness}
+\centering
+\includegraphics[width=0.95\textwidth,height=0.60\textheight,keepaspectratio]{fig9_v3_online_recalibration_and_fairness.pdf}
+\vspace{0.15em}
+\begin{itemize}
+  \setlength{\itemsep}{0.15em}
+  \item Strict \textbf{14-day label embargo} ($n=44{,}230$): Quarterly 24m retraining (\texttt{M6}) lags at \textbf{8.92\%} ECE
+  \item Zero-retraining \texttt{M3} (\textbf{1.59\%}, 78\,ms) \& per-site EWMA \texttt{M5} (\textbf{2.27\%}, 148\,ms) beat \texttt{M0}/\texttt{M6} in \textbf{13/15 mos} ($p_{\text{HAC}}\le 0.0087$); \texttt{M5} cuts \textbf{first-time asker ECE 11.89\% $\to$ 3.60\%}
+\end{itemize}
+\note{In real triage pipelines, 14-day answer labels mature with a strict two-week delay. Under an exact 14-day embargo, standard quarterly 24-month tree retraining still suffers 8.92 percent ECE because historical windows lag abrupt base-rate shifts. Freezing the model and running lightweight 78-millisecond Platt scaling or O(1) per-site EWMA cuts ECE to 1.59 to 2.27 percent, winning 13 of 15 months under Newey-West HAC tests. Critically, per-site EWMA M5 slashes overconfidence for first-time askers by 69.7 percent, from 11.89 down to 3.60 percent. Transition: What if engineers retrain aggressively every month on a short window? Timing: 1 minute.}
+\end{frame}
+
+% =========================================================================
+% Slide 13: Ablations & 8-STEM Macro Generalization (Fig 10)
+% =========================================================================
+\begin{frame}{Ablations \& Scaling to All 8 STEM Sites}
+\centering
+\includegraphics[width=0.95\textwidth,height=0.58\textheight,keepaspectratio]{fig10_v3b_recal_ablations_and_missing95.pdf}
+\vspace{0.15em}
+\begin{itemize}
+  \setlength{\itemsep}{0.15em}
+  \item \textbf{4-STEM ablations:} \texttt{M4}/\texttt{M5} \& hybrid \texttt{M8} (\textbf{1.43\%} ECE) beat monthly 6m \texttt{M7} on \textbf{monthly Brier} ($p_{\text{HAC}}=0.00019$--$0.021$; ECE parity); \texttt{closed\_14d} ECE cut \textbf{up to 86.6\%} (\texttt{TF-IDF})
+  \item \textbf{All 8 STEM sites ($n=171{,}263$, 1m embargo):} \texttt{M7} overfits small sites (\textbf{7.07\%} macro ECE); zero-retraining \texttt{M4} (\textbf{3.15\%}, \textbf{8/8 sites}) \& \texttt{M5} (\textbf{3.54\%}, 8/8 Brier, 7/8 ECE) beat \texttt{M7} on ECE, Brier, \& AUC (\textbf{$p_{\text{HAC}}<0.0001$})
+\end{itemize}
+\note{Even aggressive monthly six-month retraining---15 full gradient-boosted fits---sacrifices training volume. On our four primary sites, zero-retraining M4 and M5 match M7 on monthly ECE while beating M7 on monthly Brier score; hybrid M8 reaches 1.43 percent ECE with Brier p_HAC=0.00019 (monthly ECE p_HAC=0.052), and per-site Platt generalizes across all four architectures and 14-day closures (cutting ECE 76.0 percent on HistGBDT and 86.6 percent on TF-IDF). Scaling to all eight expanded STEM communities makes the operational payoff decisive: M7 overfits smaller sites like biology (13.46 percent) and astronomy (10.75 percent), averaging 7.07 percent macro ECE, whereas zero-retraining M4 averages 3.15 percent and beats both M6 and M7 across all 8/8 sites on ECE and Brier, and M4/M5 beat M7 on macro ECE, Brier, and AUC at p_HAC below 0.0001. Transition: Finally, what happened beyond 2024 through late 2026? Timing: 1 minute.}
+\end{frame}
+
+% =========================================================================
+% Slide 14: Extended 2024-2026 Trajectory (Fig 12)
+% =========================================================================
+\begin{frame}{Extended 2024--2026: Full 17-Site Contraction \& Late Decoupling}
+\centering
+\includegraphics[width=0.95\textwidth,height=0.60\textheight,keepaspectratio]{fig12_v5_expanded_2026_panel.pdf}
+\vspace{0.15em}
+\begin{itemize}
+  \setlength{\itemsep}{0.15em}
+  \item \textbf{All 17 sites ($G=14$, $1{,}498$ site-mos):} platform-wide drop ($-66.3\%$ to $-93.4\%$); Wave~2a null ($p_{\text{WCB}}=0.751$) $\to$ \textbf{2026 decoupling} ($-0.4532$, $p_{\text{WCB}}=0.043$, 2s $p_{\text{RI}}=0.081$; 210-combo Alg-4 SDID \textbf{-0.5718}, \textbf{$p_{\text{exact}}=0.014$})
+  \item \textbf{Unified-\texttt{WORD\_RE} 2025--2026 ($n=1{,}000$, 5 sites):} STEM elaboration stays elevated (\textbf{+0.1115} winsorized DiD)
+\end{itemize}
+\note{Extending all 17 communities through November 2026 via Stack Exchange API v2.3 (799/799 cells; G=14 main panel, 1,498 site-months plus 3 educator companions) reveals steep platform-wide absolute contraction from -66.3 percent on matheducators to -93.4 percent on pets, with all four STEM sites down -85.7 to -92.4 percent. Crucially, STEM tracked indoor controls through late 2025 (Wave 2a p_WCB=0.751) before decoupling in 2026: TWFE hits -0.4532 (Webb-6 p=0.043, 2s RI 0.081) and exact 210-combo Algorithm-4 SDID reaches -0.5718 (p_exact=0.014), alongside persistent 5-site 2025-to-2026 elaboration at +0.1115 winsorized DiD. Transition: Let me highlight our explicit boundaries and open-science tools. Timing: 50 seconds.}
+\end{frame}
+
+% =========================================================================
+% Slide 15: Limitations & Open-Science Infrastructure
+% =========================================================================
+\begin{frame}{Scope Boundaries \& Ongoing Open-Science Tooling}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.48\textwidth}
+    {\normalsize\textbf{\color{primary}Explicit Scope Boundaries}}
+    \begin{itemize}
+      \setlength{\itemsep}{0.50em}
+      \item \textbf{Public STEM Proxy:} no verified enrollment metadata (\texttt{stats}-excl.\ \& HW-only bounds reported)
+      \item \textbf{Prose $\neq$ Verified Difficulty:} code/LaTeX bloat ruled out, but human-coded cognitive tier remains pending
+      \item \textbf{Pre-AI Secular Trends:} COVID-19 volume spike, aging drift, \& fixed-$N_0=10$ Alg-4 limit (45 draws at $G=18$)
+    \end{itemize}
+  \end{column}
+  \begin{column}{0.48\textwidth}
+    {\normalsize\textbf{\color{primary}Ready-to-Run Community Artifacts}}
+    \begin{itemize}
+      \setlength{\itemsep}{0.50em}
+      \item \textbf{Frozen Benchmark:} 23 files SHA-256 locked (\texttt{MANIFEST.sha256}) + 26-run execution ledger
+      \item \textbf{Double-Blind Gold Workbench:} offline HTML annotator + stratified IPW-PPI++ / Cohen's $\kappa$ evaluator
+      \item \textbf{Full 17-Site 2026 API Panel:} all 799/799 monthly counts archived with seam-continuity \& Roomba bounds
+    \end{itemize}
+  \end{column}
+\end{columns}
+\note{We bound our claims strictly. Public Stack Exchange sites mix students and practitioners, prose elaboration is not yet human-verified cognitive difficulty, and COVID plus pre-AI maturation limit naive longitudinal claims. To support follow-up work, we release our SHA-256 frozen benchmark, a 26-run execution ledger, an offline double-blind annotation workbench with hardened IPW-PPI++ scoring, and all 799/799 monthly counts across all 17 sites archived with seam-continuity and Roomba bounds. Transition: To wrap up, here are three takeaways. Timing: 45 seconds.}
+\end{frame}
+
+% =========================================================================
+% Slide 16: Takeaways & Q&A
+% =========================================================================
+\begin{frame}{Takeaways \& Questions}
+\begin{block}{Three Core Takeaways}
+  \begin{enumerate}
+    \setlength{\itemsep}{0.40em}
+    \item \textbf{Floor-Filtered Prose, Not Wave-1 Collapse:} Zero differential volume or veteran exodus, alongside lower-tail pure-prose elaboration ($G=18$ $Q_{25}$ $p_{\text{RI}}=0.0086$) and homework-intent exit
+    \item \textbf{Falsification Guards Matter:} Pre-AI aging placebos and zero-OOV audits prevent false within-user ratchets and artificial lexical novelty spikes
+    \item \textbf{Recalibrate, Don't Over-Retrain:} Zero-retraining per-site Platt (\texttt{M4}, $3.15\%$ macro ECE) beats periodic retraining across \textbf{8/8} STEM sites (vs.\ $7.07\%$ \texttt{M7}); $O(1)$ EWMA (\texttt{M5}, $3.54\%$, 8/8 Brier, 7/8 ECE) cuts novice ECE by $69.7\%$
+  \end{enumerate}
+\end{block}
+\vspace{0.45em}
+\begin{center}
+  {\large\bfseries\color{primary}Thank You --- Questions?}\\[0.38em]
+  {\scriptsize\color{muted}Reproducibility: \texttt{MANIFEST.sha256} (23/23 frozen) $\cdot$ 17 Archives + $G=18$ ($1.30$M Posts) $\cdot$ 26-Run Execution Ledger}
+\end{center}
+\note{To summarize: first, Wave 1 public STEM communities did not differentially collapse or lose veteran experts; instead, bottom-up prose elaboration rose and continuing users exited homework-tagged posting. Second, pre-AI aging placebos and zero-OOV checks are essential to separate AI effects from organic maturation and vocabulary drift. Third, for platform operators, lightweight delay-aware per-site Platt beats periodic full retraining across all eight STEM communities while O(1) EWMA cuts first-time asker overconfidence by nearly 70 percent. Thank you, and I am happy to take questions. Timing: 40 seconds.}
+\end{frame}
+
+\end{document}

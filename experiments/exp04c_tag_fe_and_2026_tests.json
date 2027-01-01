@@ -1,0 +1,73 @@
+{
+  "exp_id": "exp04c_tag_fe_complexity_and_2026_tests",
+  "elapsed_sec": 4.2,
+  "tag_x_site_x_month_fe_structural_complexity": {
+    "structural_complexity": {
+      "post_chatgpt_coef": 0.14162693215866134,
+      "se_hc3": 0.006826950295161661,
+      "p_hc3": 1.3526085855699355e-95,
+      "strike_coef": -0.0014376068524215504,
+      "n_obs": 284399,
+      "n_cells": 1497
+    },
+    "word_count": {
+      "post_chatgpt_coef": 17.067068488860777,
+      "se_hc3": 0.9447090749343455,
+      "p_hc3": 5.909408477551165e-73,
+      "strike_coef": 1.7944905359420698,
+      "n_obs": 284399,
+      "n_cells": 1497
+    },
+    "latex_equations": {
+      "post_chatgpt_coef": 0.3776319973184572,
+      "se_hc3": 0.04448868738929123,
+      "p_hc3": 2.0973555816779167e-17,
+      "strike_coef": -0.025748410495677398,
+      "n_obs": 284399,
+      "n_cells": 1497
+    },
+    "code_blocks": {
+      "post_chatgpt_coef": 0.017461302112821916,
+      "se_hc3": 0.011423262236264107,
+      "p_hc3": 0.12637007555641974,
+      "strike_coef": -0.02455201513212758,
+      "n_obs": 284399,
+      "n_cells": 1497
+    }
+  },
+  "wave2_2026_individual_post_complexity_tests": {
+    "cs": {
+      "pre_mean": 5.3769,
+      "w1_mean": 5.5013,
+      "w2_2026_mean": 5.7071,
+      "delta_w2_vs_pre": 0.3302,
+      "delta_w2_vs_w1": 0.2058,
+      "cohens_d_w2_vs_pre": 0.28,
+      "mwu_p_w2_vs_pre": 0.000890183998620059,
+      "mwu_p_w2_vs_w1": 0.052058290940773466,
+      "n_w2": 200
+    },
+    "chemistry": {
+      "pre_mean": 4.8308,
+      "w1_mean": 4.9078,
+      "w2_2026_mean": 5.092,
+      "delta_w2_vs_pre": 0.2612,
+      "delta_w2_vs_w1": 0.1842,
+      "cohens_d_w2_vs_pre": 0.262,
+      "mwu_p_w2_vs_pre": 0.00035494114522348065,
+      "mwu_p_w2_vs_w1": 0.00852771621720546,
+      "n_w2": 200
+    },
+    "physics": {
+      "pre_mean": 5.1731,
+      "w1_mean": 5.3324,
+      "w2_2026_mean": 5.4554,
+      "delta_w2_vs_pre": 0.2823,
+      "delta_w2_vs_w1": 0.123,
+      "cohens_d_w2_vs_pre": 0.2479,
+      "mwu_p_w2_vs_pre": 0.002922253628398463,
+      "mwu_p_w2_vs_w1": 0.28836880477036875,
+      "n_w2": 200
+    }
+  }
+}

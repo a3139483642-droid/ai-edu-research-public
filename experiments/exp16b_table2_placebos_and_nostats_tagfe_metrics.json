@@ -1,0 +1,168 @@
+{
+  "experiment": "exp16b_table2_placebos_and_nostats_tagfe",
+  "table2_wordcount_checks": {
+    "mean_lw": {
+      "no_strike": {
+        "G": 14,
+        "n_combos": 1001,
+        "twfe_beta": 0.08211,
+        "se_cluster": 0.03244,
+        "p_cluster_norm": 0.0114,
+        "p_cluster_t_g1": 0.0251,
+        "p_ri_two_sided": 0.0789,
+        "p_ri_one_sided_pos": 0.022,
+        "ri_rank": "79/1001",
+        "p_wcb_webb6": 0.031
+      },
+      "sdid_alg4": {
+        "tau_sdid": 0.06077,
+        "se_alg4": 0.05428,
+        "p_exact": 0.3507
+      },
+      "placebo_2020_12": {
+        "G": 14,
+        "n_combos": 1001,
+        "twfe_beta": -0.00632,
+        "se_cluster": 0.03295,
+        "p_cluster_norm": 0.8479,
+        "p_cluster_t_g1": 0.8508,
+        "p_ri_two_sided": 0.8182,
+        "p_ri_one_sided_pos": 0.5924,
+        "ri_rank": "819/1001",
+        "p_wcb_webb6": 0.8326
+      },
+      "placebo_2021_12": {
+        "G": 14,
+        "n_combos": 1001,
+        "twfe_beta": 0.01489,
+        "se_cluster": 0.02502,
+        "p_cluster_norm": 0.5517,
+        "p_cluster_t_g1": 0.5619,
+        "p_ri_two_sided": 0.5524,
+        "p_ri_one_sided_pos": 0.2847,
+        "ri_rank": "553/1001",
+        "p_wcb_webb6": 0.5648
+      }
+    },
+    "lw_q25": {
+      "no_strike": {
+        "G": 14,
+        "n_combos": 1001,
+        "twfe_beta": 0.09569,
+        "se_cluster": 0.0374,
+        "p_cluster_norm": 0.0105,
+        "p_cluster_t_g1": 0.0238,
+        "p_ri_two_sided": 0.0769,
+        "p_ri_one_sided_pos": 0.021,
+        "ri_rank": "77/1001",
+        "p_wcb_webb6": 0.0304
+      },
+      "sdid_alg4": {
+        "tau_sdid": 0.08708,
+        "se_alg4": 0.06357,
+        "p_exact": 0.1943
+      },
+      "placebo_2020_12": {
+        "G": 14,
+        "n_combos": 1001,
+        "twfe_beta": -0.01478,
+        "se_cluster": 0.03916,
+        "p_cluster_norm": 0.7057,
+        "p_cluster_t_g1": 0.7118,
+        "p_ri_two_sided": 0.6434,
+        "p_ri_one_sided_pos": 0.6793,
+        "ri_rank": "644/1001",
+        "p_wcb_webb6": 0.6726
+      },
+      "placebo_2021_12": {
+        "G": 14,
+        "n_combos": 1001,
+        "twfe_beta": 0.00839,
+        "se_cluster": 0.02501,
+        "p_cluster_norm": 0.7372,
+        "p_cluster_t_g1": 0.7425,
+        "p_ri_two_sided": 0.7213,
+        "p_ri_one_sided_pos": 0.3676,
+        "ri_rank": "722/1001",
+        "p_wcb_webb6": 0.73
+      }
+    }
+  },
+  "nostats_13site_tagfe": {
+    "real_log_words": {
+      "outcome": "log_words",
+      "cutoff_ym": "2022-12",
+      "end_ym": "2024-02",
+      "n_posts": 278218,
+      "n_cells": 8997,
+      "G": 13,
+      "beta_tr_post": 0.08068,
+      "se_sitemonth": 0.01178,
+      "p_sitemonth": 7.488e-12,
+      "se_site_cluster": 0.02615,
+      "t_site_cluster": 3.085,
+      "p_site_norm": 0.002,
+      "p_site_t_g1": 0.0094,
+      "p_ri_two_sided": 0.1573,
+      "p_ri_one_sided_pos": 0.007,
+      "ri_rank": "45/286",
+      "p_wcb_webb6": 0.0616
+    },
+    "real_struct_index": {
+      "outcome": "struct_index",
+      "cutoff_ym": "2022-12",
+      "end_ym": "2024-02",
+      "n_posts": 278218,
+      "n_cells": 8997,
+      "G": 13,
+      "beta_tr_post": 0.08835,
+      "se_sitemonth": 0.01257,
+      "p_sitemonth": 2.095e-12,
+      "se_site_cluster": 0.02822,
+      "t_site_cluster": 3.131,
+      "p_site_norm": 0.0017,
+      "p_site_t_g1": 0.0087,
+      "p_ri_two_sided": 0.1853,
+      "p_ri_one_sided_pos": 0.0455,
+      "ri_rank": "53/286",
+      "p_wcb_webb6": 0.0682
+    }
+  },
+  "nostats_hw_user_ym_fe_sym15m": {
+    "real_sym15m": {
+      "window": "2021-09..2022-11 vs 2022-12..2024-02",
+      "outcome": "has_hw_any",
+      "n_posts": 21330,
+      "n_users": 1400,
+      "n_stem_users": 980,
+      "n_ctrl_users": 420,
+      "G": 13,
+      "beta": -0.01935,
+      "se_user_dof": 0.00702,
+      "p_user_dof": 0.005866,
+      "se_sitemonth_dof": 0.00393,
+      "p_sitemonth_dof": 8.471e-07,
+      "se_site_dof": 0.00207,
+      "p_site_t_g1": 0.0,
+      "p_wcb_site_webb6": 0.0094
+    },
+    "placebo_sym15m": {
+      "window": "2020-06..2021-08 vs 2021-09..2022-11",
+      "outcome": "has_hw_any",
+      "n_posts": 27832,
+      "n_users": 1756,
+      "n_stem_users": 1214,
+      "n_ctrl_users": 542,
+      "G": 13,
+      "beta": 0.00282,
+      "se_user_dof": 0.00675,
+      "p_user_dof": 0.6763,
+      "se_sitemonth_dof": 0.00393,
+      "p_sitemonth_dof": 0.4733,
+      "se_site_dof": 0.00339,
+      "p_site_t_g1": 0.4216,
+      "p_wcb_site_webb6": 0.5792
+    }
+  },
+  "elapsed_sec": 207.0
+}

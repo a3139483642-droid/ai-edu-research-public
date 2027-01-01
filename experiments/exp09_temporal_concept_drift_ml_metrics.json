@@ -1,0 +1,690 @@
+{
+  "experiment": "exp09_temporal_concept_drift_ml",
+  "tasks": {
+    "answered_14d": {
+      "stem": {
+        "split_sizes": {
+          "train": 127217,
+          "val_pre": 35795,
+          "test_post": 44230
+        },
+        "models": {
+          "logreg_full": {
+            "val_pre": {
+              "n": 35795,
+              "pos_rate": 0.65881,
+              "roc_auc": 0.633,
+              "roc_auc_se": 0.00316,
+              "pr_auc": 0.75416,
+              "brier": 0.21484,
+              "ece": 0.02929
+            },
+            "test_post": {
+              "n": 44230,
+              "pos_rate": 0.57459,
+              "roc_auc": 0.62885,
+              "roc_auc_se": 0.00256,
+              "pr_auc": 0.67437,
+              "brier": 0.24354,
+              "ece": 0.10556
+            },
+            "drift_post_minus_pre": {
+              "delta_roc_auc": -0.00415,
+              "se_delta_auc": 0.00407,
+              "delta_brier": 0.0287,
+              "delta_ece": 0.07627
+            }
+          },
+          "hgbdt_base_struct": {
+            "val_pre": {
+              "n": 35795,
+              "pos_rate": 0.65881,
+              "roc_auc": 0.62775,
+              "roc_auc_se": 0.00312,
+              "pr_auc": 0.75084,
+              "brier": 0.21543,
+              "ece": 0.02709
+            },
+            "test_post": {
+              "n": 44230,
+              "pos_rate": 0.57459,
+              "roc_auc": 0.6227,
+              "roc_auc_se": 0.00261,
+              "pr_auc": 0.66999,
+              "brier": 0.24468,
+              "ece": 0.10614
+            },
+            "drift_post_minus_pre": {
+              "delta_roc_auc": -0.00505,
+              "se_delta_auc": 0.00407,
+              "delta_brier": 0.02925,
+              "delta_ece": 0.07905
+            }
+          },
+          "hgbdt_plus_novelty": {
+            "val_pre": {
+              "n": 35795,
+              "pos_rate": 0.65881,
+              "roc_auc": 0.63545,
+              "roc_auc_se": 0.00314,
+              "pr_auc": 0.76168,
+              "brier": 0.21442,
+              "ece": 0.02823
+            },
+            "test_post": {
+              "n": 44230,
+              "pos_rate": 0.57459,
+              "roc_auc": 0.63331,
+              "roc_auc_se": 0.00267,
+              "pr_auc": 0.68275,
+              "brier": 0.24308,
+              "ece": 0.10663
+            },
+            "novelty_ablation_vs_base": {
+              "val_pre": {
+                "delta_roc_auc": 0.00771,
+                "se": 0.00114,
+                "p_value": 0.0
+              },
+              "test_post": {
+                "delta_roc_auc": 0.01061,
+                "se": 0.00104,
+                "p_value": 0.0
+              }
+            },
+            "permutation_importance": {
+              "val_pre": {
+                "site": 0.09637,
+                "nn5_novelty": 0.02292,
+                "log_words": 0.01376,
+                "has_latex": 0.00457,
+                "nn1_novelty": 0.00365,
+                "has_hw_tag": 0.00148,
+                "has_code": 0.00144,
+                "n_tags": 0.00123,
+                "month_cos": 0.00031,
+                "has_hw_cue": 0.00015,
+                "has_att_cue": 8e-05,
+                "month_sin": -0.00039
+              },
+              "test_post": {
+                "site": 0.10235,
+                "nn5_novelty": 0.02799,
+                "log_words": 0.01522,
+                "has_latex": 0.00595,
+                "n_tags": 0.00349,
+                "has_code": 0.00211,
+                "nn1_novelty": 0.00178,
+                "has_hw_tag": 0.00143,
+                "has_hw_cue": 0.00067,
+                "has_att_cue": -5e-05,
+                "month_cos": -0.00077,
+                "month_sin": -0.0013
+              }
+            },
+            "drift_post_minus_pre": {
+              "delta_roc_auc": -0.00214,
+              "se_delta_auc": 0.00412,
+              "delta_brier": 0.02866,
+              "delta_ece": 0.0784
+            }
+          },
+          "tfidf_lexical_logreg": {
+            "val_pre": {
+              "n": 35795,
+              "pos_rate": 0.65881,
+              "roc_auc": 0.66764,
+              "roc_auc_se": 0.00328,
+              "pr_auc": 0.78993,
+              "brier": 0.20971,
+              "ece": 0.03972
+            },
+            "test_post": {
+              "n": 44230,
+              "pos_rate": 0.57459,
+              "roc_auc": 0.67842,
+              "roc_auc_se": 0.00272,
+              "pr_auc": 0.73262,
+              "brier": 0.23087,
+              "ece": 0.09381
+            },
+            "drift_post_minus_pre": {
+              "delta_roc_auc": 0.01078,
+              "se_delta_auc": 0.00426,
+              "delta_brier": 0.02116,
+              "delta_ece": 0.05409
+            }
+          }
+        }
+      },
+      "control": {
+        "split_sizes": {
+          "train": 45286,
+          "val_pre": 11000,
+          "test_post": 13095
+        },
+        "models": {
+          "logreg_full": {
+            "val_pre": {
+              "n": 11000,
+              "pos_rate": 0.80609,
+              "roc_auc": 0.65501,
+              "roc_auc_se": 0.00647,
+              "pr_auc": 0.87874,
+              "brier": 0.14944,
+              "ece": 0.02291
+            },
+            "test_post": {
+              "n": 13095,
+              "pos_rate": 0.77052,
+              "roc_auc": 0.64649,
+              "roc_auc_se": 0.00558,
+              "pr_auc": 0.85002,
+              "brier": 0.17187,
+              "ece": 0.05892
+            },
+            "drift_post_minus_pre": {
+              "delta_roc_auc": -0.00852,
+              "se_delta_auc": 0.00854,
+              "delta_brier": 0.02243,
+              "delta_ece": 0.03601
+            }
+          },
+          "hgbdt_base_struct": {
+            "val_pre": {
+              "n": 11000,
+              "pos_rate": 0.80609,
+              "roc_auc": 0.65557,
+              "roc_auc_se": 0.00649,
+              "pr_auc": 0.88225,
+              "brier": 0.14966,
+              "ece": 0.02266
+            },
+            "test_post": {
+              "n": 13095,
+              "pos_rate": 0.77052,
+              "roc_auc": 0.64772,
+              "roc_auc_se": 0.00583,
+              "pr_auc": 0.85347,
+              "brier": 0.17138,
+              "ece": 0.05448
+            },
+            "drift_post_minus_pre": {
+              "delta_roc_auc": -0.00785,
+              "se_delta_auc": 0.00872,
+              "delta_brier": 0.02172,
+              "delta_ece": 0.03182
+            }
+          },
+          "hgbdt_plus_novelty": {
+            "val_pre": {
+              "n": 11000,
+              "pos_rate": 0.80609,
+              "roc_auc": 0.65528,
+              "roc_auc_se": 0.00656,
+              "pr_auc": 0.87989,
+              "brier": 0.14974,
+              "ece": 0.02438
+            },
+            "test_post": {
+              "n": 13095,
+              "pos_rate": 0.77052,
+              "roc_auc": 0.65248,
+              "roc_auc_se": 0.00581,
+              "pr_auc": 0.85687,
+              "brier": 0.1714,
+              "ece": 0.05767
+            },
+            "novelty_ablation_vs_base": {
+              "val_pre": {
+                "delta_roc_auc": -0.00029,
+                "se": 0.00252,
+                "p_value": 0.9076
+              },
+              "test_post": {
+                "delta_roc_auc": 0.00475,
+                "se": 0.00222,
+                "p_value": 0.0323
+              }
+            },
+            "permutation_importance": {
+              "val_pre": {
+                "site": 0.12456,
+                "nn5_novelty": 0.0133,
+                "n_tags": 0.01132,
+                "log_words": 0.00943,
+                "nn1_novelty": 0.00467,
+                "has_code": 0.00047,
+                "has_att_cue": 0.00012,
+                "has_latex": 0.0,
+                "has_hw_tag": -9e-05,
+                "has_hw_cue": -0.00039,
+                "month_sin": -0.00049,
+                "month_cos": -0.00166
+              },
+              "test_post": {
+                "site": 0.13337,
+                "nn5_novelty": 0.01594,
+                "log_words": 0.01046,
+                "n_tags": 0.00583,
+                "nn1_novelty": 0.00285,
+                "has_hw_cue": 6e-05,
+                "has_latex": 0.0,
+                "has_hw_tag": -0.0,
+                "month_cos": -0.00015,
+                "has_att_cue": -0.00031,
+                "month_sin": -0.00054,
+                "has_code": -0.00063
+              }
+            },
+            "drift_post_minus_pre": {
+              "delta_roc_auc": -0.0028,
+              "se_delta_auc": 0.00876,
+              "delta_brier": 0.02166,
+              "delta_ece": 0.03329
+            }
+          },
+          "tfidf_lexical_logreg": {
+            "val_pre": {
+              "n": 11000,
+              "pos_rate": 0.80609,
+              "roc_auc": 0.66973,
+              "roc_auc_se": 0.0065,
+              "pr_auc": 0.88638,
+              "brier": 0.14891,
+              "ece": 0.02811
+            },
+            "test_post": {
+              "n": 13095,
+              "pos_rate": 0.77052,
+              "roc_auc": 0.66511,
+              "roc_auc_se": 0.00555,
+              "pr_auc": 0.86334,
+              "brier": 0.1699,
+              "ece": 0.05364
+            },
+            "drift_post_minus_pre": {
+              "delta_roc_auc": -0.00462,
+              "se_delta_auc": 0.00855,
+              "delta_brier": 0.02099,
+              "delta_ece": 0.02553
+            }
+          }
+        }
+      },
+      "concept_drift_did": {
+        "logreg_full": {
+          "did_delta_roc_auc": 0.00437,
+          "se_did_auc": 0.00946,
+          "p_did_auc": 0.6441,
+          "did_delta_brier": 0.00627,
+          "did_delta_ece": 0.04026
+        },
+        "hgbdt_base_struct": {
+          "did_delta_roc_auc": 0.0028,
+          "se_did_auc": 0.00962,
+          "p_did_auc": 0.7711,
+          "did_delta_brier": 0.00753,
+          "did_delta_ece": 0.04723
+        },
+        "hgbdt_plus_novelty": {
+          "did_delta_roc_auc": 0.00066,
+          "se_did_auc": 0.00968,
+          "p_did_auc": 0.9456,
+          "did_delta_brier": 0.007,
+          "did_delta_ece": 0.04511
+        },
+        "tfidf_lexical_logreg": {
+          "did_delta_roc_auc": 0.0154,
+          "se_did_auc": 0.00955,
+          "p_did_auc": 0.1069,
+          "did_delta_brier": 0.00017,
+          "did_delta_ece": 0.02856
+        }
+      }
+    },
+    "closed_14d": {
+      "stem": {
+        "split_sizes": {
+          "train": 127217,
+          "val_pre": 35795,
+          "test_post": 44230
+        },
+        "models": {
+          "logreg_full": {
+            "val_pre": {
+              "n": 35795,
+              "pos_rate": 0.1165,
+              "roc_auc": 0.68446,
+              "roc_auc_se": 0.00448,
+              "pr_auc": 0.25578,
+              "brier": 0.09674,
+              "ece": 0.00668
+            },
+            "test_post": {
+              "n": 44230,
+              "pos_rate": 0.13991,
+              "roc_auc": 0.68455,
+              "roc_auc_se": 0.00334,
+              "pr_auc": 0.27957,
+              "brier": 0.1135,
+              "ece": 0.02507
+            },
+            "drift_post_minus_pre": {
+              "delta_roc_auc": 9e-05,
+              "se_delta_auc": 0.00559,
+              "delta_brier": 0.01676,
+              "delta_ece": 0.01839
+            }
+          },
+          "hgbdt_base_struct": {
+            "val_pre": {
+              "n": 35795,
+              "pos_rate": 0.1165,
+              "roc_auc": 0.69065,
+              "roc_auc_se": 0.00446,
+              "pr_auc": 0.25726,
+              "brier": 0.09632,
+              "ece": 0.00416
+            },
+            "test_post": {
+              "n": 44230,
+              "pos_rate": 0.13991,
+              "roc_auc": 0.68861,
+              "roc_auc_se": 0.00348,
+              "pr_auc": 0.28599,
+              "brier": 0.11293,
+              "ece": 0.02535
+            },
+            "drift_post_minus_pre": {
+              "delta_roc_auc": -0.00204,
+              "se_delta_auc": 0.00566,
+              "delta_brier": 0.01661,
+              "delta_ece": 0.02119
+            }
+          },
+          "hgbdt_plus_novelty": {
+            "val_pre": {
+              "n": 35795,
+              "pos_rate": 0.1165,
+              "roc_auc": 0.69199,
+              "roc_auc_se": 0.00445,
+              "pr_auc": 0.25904,
+              "brier": 0.09622,
+              "ece": 0.00388
+            },
+            "test_post": {
+              "n": 44230,
+              "pos_rate": 0.13991,
+              "roc_auc": 0.68933,
+              "roc_auc_se": 0.0035,
+              "pr_auc": 0.2851,
+              "brier": 0.11295,
+              "ece": 0.02534
+            },
+            "novelty_ablation_vs_base": {
+              "val_pre": {
+                "delta_roc_auc": 0.00134,
+                "se": 0.0008,
+                "p_value": 0.0965
+              },
+              "test_post": {
+                "delta_roc_auc": 0.00072,
+                "se": 0.00074,
+                "p_value": 0.3297
+              }
+            },
+            "permutation_importance": {
+              "val_pre": {
+                "site": 0.08787,
+                "has_hw_tag": 0.0464,
+                "log_words": 0.04309,
+                "has_latex": 0.0228,
+                "nn5_novelty": 0.00438,
+                "n_tags": 0.00368,
+                "month_sin": 0.00208,
+                "nn1_novelty": 0.00159,
+                "has_att_cue": 0.00089,
+                "has_hw_cue": 0.00012,
+                "has_code": 0.0001,
+                "month_cos": -0.00052
+              },
+              "test_post": {
+                "site": 0.10004,
+                "log_words": 0.0379,
+                "has_hw_tag": 0.03706,
+                "has_latex": 0.01654,
+                "nn5_novelty": 0.00543,
+                "n_tags": 0.00417,
+                "has_att_cue": 0.00157,
+                "month_cos": 0.00027,
+                "month_sin": 0.00022,
+                "has_hw_cue": 7e-05,
+                "nn1_novelty": -4e-05,
+                "has_code": -0.00045
+              }
+            },
+            "drift_post_minus_pre": {
+              "delta_roc_auc": -0.00266,
+              "se_delta_auc": 0.00566,
+              "delta_brier": 0.01673,
+              "delta_ece": 0.02146
+            }
+          },
+          "tfidf_lexical_logreg": {
+            "val_pre": {
+              "n": 35795,
+              "pos_rate": 0.1165,
+              "roc_auc": 0.71077,
+              "roc_auc_se": 0.00407,
+              "pr_auc": 0.25574,
+              "brier": 0.0962,
+              "ece": 0.01002
+            },
+            "test_post": {
+              "n": 44230,
+              "pos_rate": 0.13991,
+              "roc_auc": 0.71976,
+              "roc_auc_se": 0.00344,
+              "pr_auc": 0.30232,
+              "brier": 0.11156,
+              "ece": 0.03295
+            },
+            "drift_post_minus_pre": {
+              "delta_roc_auc": 0.00899,
+              "se_delta_auc": 0.00533,
+              "delta_brier": 0.01536,
+              "delta_ece": 0.02293
+            }
+          }
+        }
+      },
+      "control": {
+        "split_sizes": {
+          "train": 45286,
+          "val_pre": 11000,
+          "test_post": 13095
+        },
+        "models": {
+          "logreg_full": {
+            "val_pre": {
+              "n": 11000,
+              "pos_rate": 0.12327,
+              "roc_auc": 0.60395,
+              "roc_auc_se": 0.00736,
+              "pr_auc": 0.17366,
+              "brier": 0.1065,
+              "ece": 0.00508
+            },
+            "test_post": {
+              "n": 13095,
+              "pos_rate": 0.10386,
+              "roc_auc": 0.59725,
+              "roc_auc_se": 0.00768,
+              "pr_auc": 0.13886,
+              "brier": 0.09245,
+              "ece": 0.01555
+            },
+            "drift_post_minus_pre": {
+              "delta_roc_auc": -0.0067,
+              "se_delta_auc": 0.01064,
+              "delta_brier": -0.01405,
+              "delta_ece": 0.01047
+            }
+          },
+          "hgbdt_base_struct": {
+            "val_pre": {
+              "n": 11000,
+              "pos_rate": 0.12327,
+              "roc_auc": 0.60691,
+              "roc_auc_se": 0.00751,
+              "pr_auc": 0.18142,
+              "brier": 0.1062,
+              "ece": 0.00434
+            },
+            "test_post": {
+              "n": 13095,
+              "pos_rate": 0.10386,
+              "roc_auc": 0.60048,
+              "roc_auc_se": 0.00829,
+              "pr_auc": 0.15155,
+              "brier": 0.0922,
+              "ece": 0.01654
+            },
+            "drift_post_minus_pre": {
+              "delta_roc_auc": -0.00643,
+              "se_delta_auc": 0.01119,
+              "delta_brier": -0.014,
+              "delta_ece": 0.0122
+            }
+          },
+          "hgbdt_plus_novelty": {
+            "val_pre": {
+              "n": 11000,
+              "pos_rate": 0.12327,
+              "roc_auc": 0.60952,
+              "roc_auc_se": 0.00776,
+              "pr_auc": 0.18307,
+              "brier": 0.10609,
+              "ece": 0.00226
+            },
+            "test_post": {
+              "n": 13095,
+              "pos_rate": 0.10386,
+              "roc_auc": 0.59614,
+              "roc_auc_se": 0.00816,
+              "pr_auc": 0.14843,
+              "brier": 0.0922,
+              "ece": 0.017
+            },
+            "novelty_ablation_vs_base": {
+              "val_pre": {
+                "delta_roc_auc": 0.00261,
+                "se": 0.0037,
+                "p_value": 0.481
+              },
+              "test_post": {
+                "delta_roc_auc": -0.00434,
+                "se": 0.00322,
+                "p_value": 0.1788
+              }
+            },
+            "permutation_importance": {
+              "val_pre": {
+                "site": 0.08675,
+                "log_words": 0.01832,
+                "has_code": 0.00616,
+                "nn5_novelty": 0.00498,
+                "n_tags": 0.00497,
+                "month_cos": 0.00034,
+                "nn1_novelty": 0.00013,
+                "has_att_cue": 1e-05,
+                "has_latex": 0.0,
+                "has_hw_tag": 0.0,
+                "has_hw_cue": 0.0,
+                "month_sin": -0.00122
+              },
+              "test_post": {
+                "site": 0.06257,
+                "log_words": 0.03505,
+                "has_code": 0.00763,
+                "n_tags": 0.0031,
+                "nn1_novelty": 0.00079,
+                "month_cos": 0.00032,
+                "has_latex": 0.0,
+                "has_hw_tag": 0.0,
+                "has_hw_cue": 0.0,
+                "has_att_cue": -2e-05,
+                "month_sin": -0.00039,
+                "nn5_novelty": -0.00348
+              }
+            },
+            "drift_post_minus_pre": {
+              "delta_roc_auc": -0.01338,
+              "se_delta_auc": 0.01126,
+              "delta_brier": -0.01389,
+              "delta_ece": 0.01474
+            }
+          },
+          "tfidf_lexical_logreg": {
+            "val_pre": {
+              "n": 11000,
+              "pos_rate": 0.12327,
+              "roc_auc": 0.66282,
+              "roc_auc_se": 0.00801,
+              "pr_auc": 0.23078,
+              "brier": 0.10333,
+              "ece": 0.00574
+            },
+            "test_post": {
+              "n": 13095,
+              "pos_rate": 0.10386,
+              "roc_auc": 0.64465,
+              "roc_auc_se": 0.00775,
+              "pr_auc": 0.18773,
+              "brier": 0.09054,
+              "ece": 0.01312
+            },
+            "drift_post_minus_pre": {
+              "delta_roc_auc": -0.01817,
+              "se_delta_auc": 0.01115,
+              "delta_brier": -0.01279,
+              "delta_ece": 0.00738
+            }
+          }
+        }
+      },
+      "concept_drift_did": {
+        "logreg_full": {
+          "did_delta_roc_auc": 0.00679,
+          "se_did_auc": 0.01202,
+          "p_did_auc": 0.5721,
+          "did_delta_brier": 0.03081,
+          "did_delta_ece": 0.00792
+        },
+        "hgbdt_base_struct": {
+          "did_delta_roc_auc": 0.00439,
+          "se_did_auc": 0.01254,
+          "p_did_auc": 0.7263,
+          "did_delta_brier": 0.03061,
+          "did_delta_ece": 0.00899
+        },
+        "hgbdt_plus_novelty": {
+          "did_delta_roc_auc": 0.01072,
+          "se_did_auc": 0.0126,
+          "p_did_auc": 0.395,
+          "did_delta_brier": 0.03062,
+          "did_delta_ece": 0.00672
+        },
+        "tfidf_lexical_logreg": {
+          "did_delta_roc_auc": 0.02716,
+          "se_did_auc": 0.01236,
+          "p_did_auc": 0.028,
+          "did_delta_brier": 0.02815,
+          "did_delta_ece": 0.01555
+        }
+      }
+    }
+  },
+  "elapsed_sec": 169.34
+}

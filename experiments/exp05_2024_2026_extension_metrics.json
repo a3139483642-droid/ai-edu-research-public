@@ -1,0 +1,123 @@
+{
+  "exp_id": "exp05_api_2024_2026_extension",
+  "elapsed_sec": 189.45,
+  "overlap_seam_audit_2023_01_to_2024_02": {
+    "chemistry": {
+      "n_overlap_months": 14,
+      "mean_ratio_api_to_dump": 0.9572501042542415,
+      "std_ratio": 0.023982638960833056,
+      "pearson_r": 0.9695673995030624
+    },
+    "chess": {
+      "n_overlap_months": 14,
+      "mean_ratio_api_to_dump": 0.9730049785036752,
+      "std_ratio": 0.0223917407742023,
+      "pearson_r": 0.9948203818189826
+    },
+    "cs": {
+      "n_overlap_months": 14,
+      "mean_ratio_api_to_dump": 0.8808622257482892,
+      "std_ratio": 0.07277869066446455,
+      "pearson_r": 0.8496494113975037
+    },
+    "music": {
+      "n_overlap_months": 14,
+      "mean_ratio_api_to_dump": 0.9922312839870323,
+      "std_ratio": 0.006020934567430046,
+      "pearson_r": 0.9986390532514804
+    },
+    "physics": {
+      "n_overlap_months": 14,
+      "mean_ratio_api_to_dump": 0.9130822319211037,
+      "std_ratio": 0.045373605315108874,
+      "pearson_r": 0.8942896799346384
+    }
+  },
+  "multi_wave_twfe_did": {
+    "wave1_2022_12_to_2024_04": {
+      "estimate": -0.08663973294175766,
+      "se_hc3": 0.0551642188458529,
+      "p_hc3": 0.11628060047863699
+    },
+    "wave2_2024_05_to_2026_11": {
+      "estimate": -0.2376942397760763,
+      "se_hc3": 0.06850258038374615,
+      "p_hc3": 0.0005207332155400598
+    },
+    "wave2_minus_wave1_acceleration": -0.15105450683431865,
+    "n_site_months": 535
+  },
+  "per_site_wave_volume_means": {
+    "chemistry": {
+      "wave0_pre_mean": 327.5,
+      "wave1_23_24_mean": 174.6,
+      "wave2_24_26_mean": 94.6,
+      "yr2026_mean": 41.4,
+      "pct_w1_vs_w0": -46.7,
+      "pct_w2_vs_w0": -71.1,
+      "pct_2026_vs_w0": -87.4
+    },
+    "chess": {
+      "wave0_pre_mean": 72.0,
+      "wave1_23_24_mean": 54.9,
+      "wave2_24_26_mean": 25.8,
+      "yr2026_mean": 15.0,
+      "pct_w1_vs_w0": -23.7,
+      "pct_w2_vs_w0": -64.2,
+      "pct_2026_vs_w0": -79.1
+    },
+    "cs": {
+      "wave0_pre_mean": 380.8,
+      "wave1_23_24_mean": 204.5,
+      "wave2_24_26_mean": 76.5,
+      "yr2026_mean": 28.9,
+      "pct_w1_vs_w0": -46.3,
+      "pct_w2_vs_w0": -79.9,
+      "pct_2026_vs_w0": -92.4
+    },
+    "music": {
+      "wave0_pre_mean": 212.0,
+      "wave1_23_24_mean": 119.6,
+      "wave2_24_26_mean": 52.5,
+      "yr2026_mean": 38.0,
+      "pct_w1_vs_w0": -43.6,
+      "pct_w2_vs_w0": -75.2,
+      "pct_2026_vs_w0": -82.1
+    },
+    "physics": {
+      "wave0_pre_mean": 1803.6,
+      "wave1_23_24_mean": 1383.4,
+      "wave2_24_26_mean": 596.3,
+      "yr2026_mean": 257.5,
+      "pct_w1_vs_w0": -23.3,
+      "pct_w2_vs_w0": -66.9,
+      "pct_2026_vs_w0": -85.7
+    }
+  },
+  "wave2_2025_2026_complexity_persistence": {
+    "cs": {
+      "pre_2018_2022_mean_complexity": 5.4336,
+      "wave1_2023_2024_mean_complexity": 5.5401,
+      "wave2_2025_2026_sample_n": 200,
+      "wave2_2025_2026_mean_complexity": 5.7071,
+      "wave2_2025_2026_mean_words": 216.3,
+      "wave2_2025_2026_date_range": "2026-02-13..2026-11-22"
+    },
+    "chemistry": {
+      "pre_2018_2022_mean_complexity": 4.8973,
+      "wave1_2023_2024_mean_complexity": 4.9602,
+      "wave2_2025_2026_sample_n": 200,
+      "wave2_2025_2026_mean_complexity": 5.092,
+      "wave2_2025_2026_mean_words": 157.4,
+      "wave2_2025_2026_date_range": "2026-05-15..2026-11-29"
+    },
+    "physics": {
+      "pre_2018_2022_mean_complexity": 5.2584,
+      "wave1_2023_2024_mean_complexity": 5.422,
+      "wave2_2025_2026_sample_n": 200,
+      "wave2_2025_2026_mean_complexity": 5.4554,
+      "wave2_2025_2026_mean_words": 196.9,
+      "wave2_2025_2026_date_range": "2026-10-24..2026-11-30"
+    }
+  }
+}
